@@ -1,29 +1,59 @@
+using System.Collections;
 using UnityEngine;
 
 public class RoomTrigger : MonoBehaviour
 {
     [SerializeField] private Room room;
-    
+
+    public void AssignRoom(Room assignedRoom)
+    {
+        room = assignedRoom;
+    }
+
     void Start()
     {
-        // Auto-find the Room script on the parent if we forgot to assign it
         if (room == null)
-        {
             room = GetComponentInParent<Room>();
-        }
     }
-    
-    void OnTriggerEnter(Collider other)
+
+    void OnEnable()
     {
-        // Only activate if the Player enters
-        if (other.CompareTag("Player"))
+        StartCoroutine(TryStartRoomIfPlayerInside());
+    }
+
+    void OnTriggerEnter(Collider other) => TryStartRoom(other);
+
+    void OnTriggerStay(Collider other) => TryStartRoom(other);
+
+    private IEnumerator TryStartRoomIfPlayerInside()
+    {
+        yield return new WaitForFixedUpdate();
+
+        if (room == null)
+            yield break;
+
+        Collider trigger = GetComponent<Collider>();
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (trigger == null || player == null)
+            yield break;
+
+        Collider playerCollider = player.GetComponent<Collider>();
+        if (playerCollider != null && trigger.bounds.Intersects(playerCollider.bounds))
+            TryStartRoom(playerCollider);
+    }
+
+    private void TryStartRoom(Collider other)
+    {
+        if (!other.CompareTag("Player"))
+            return;
+
+        if (!GameplayStateManager.CanSimulate())
+            return;
+
+        if (room != null)
         {
-            if (room != null)
-            {
-                room.StartRoom();
-                // Destroy trigger so it doesn't activate twice
-                Destroy(gameObject); 
-            }
+            room.StartRoom();
+            Destroy(gameObject);
         }
     }
 }

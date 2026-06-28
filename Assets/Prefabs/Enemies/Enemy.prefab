@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3845285708839083236}
   - component: {fileID: 4594198974940417706}
   - component: {fileID: 3809952563951836072}
-  - component: {fileID: 8141911062823144594}
   - component: {fileID: 2138918754615165440}
   - component: {fileID: 5028017606911374741}
   m_Layer: 6
@@ -144,26 +143,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &8141911062823144594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5474410639999696230}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8af7e994c45b70a4da40c1792466045e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 30
-  isPlayer: 0
-  OnDeath:
-    m_PersistentCalls:
-      m_Calls: []
-  OnHealthChanged:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &2138918754615165440
 MonoBehaviour:
   m_ObjectHideFlags: 0

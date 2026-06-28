@@ -1,0 +1,436 @@
+{
+  "questions": [
+    {
+      "enemyId": "nullpointer",
+      "question": "What term did Tony Hoare use to describe the introduction of null references?",
+      "optionA": "The worst mistake",
+      "optionB": "The billion-dollar mistake",
+      "optionC": "The silent killer",
+      "optionD": "The null hypothesis",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "nullpointer",
+      "question": "When does Java throw a NullPointerException?",
+      "optionA": "When dividing by zero",
+      "optionB": "When using a null reference where an object is required",
+      "optionC": "When memory is full",
+      "optionD": "When a thread is interrupted",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "nullpointer",
+      "question": "Which practice helps prevent NullPointerException?",
+      "optionA": "Never use variables",
+      "optionB": "Check references before use",
+      "optionC": "Disable the garbage collector",
+      "optionD": "Use only primitive types everywhere",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "nullpointer",
+      "question": "Who introduced null references in ALGOL W?",
+      "optionA": "James Gosling",
+      "optionB": "Tony Hoare",
+      "optionC": "Joshua Bloch",
+      "optionD": "Barbara Liskov",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "stackoverflow",
+      "question": "What happens when a Java stack reaches maximum depth due to infinite recursion?",
+      "optionA": "The program pauses",
+      "optionB": "The deepest frame is discarded",
+      "optionC": "A StackOverflowError is thrown",
+      "optionD": "The JVM increases stack size automatically",
+      "correctIndex": 2
+    },
+    {
+      "enemyId": "stackoverflow",
+      "question": "What stops infinite recursion?",
+      "optionA": "A base case",
+      "optionB": "A larger heap",
+      "optionC": "More CPU cores",
+      "optionD": "Faster garbage collection",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "stackoverflow",
+      "question": "Each method call adds what to the call stack?",
+      "optionA": "A heap block",
+      "optionB": "A stack frame",
+      "optionC": "A class file",
+      "optionD": "A bytecode instruction only",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "stackoverflow",
+      "question": "StackOverflowError is an example of what kind of problem?",
+      "optionA": "Memory leak",
+      "optionB": "Unbounded recursion",
+      "optionC": "Type mismatch",
+      "optionD": "Illegal array access",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "outofmemory",
+      "question": "Which term describes memory allocated but never released while still reachable?",
+      "optionA": "Heap fragmentation",
+      "optionB": "Stack overflow",
+      "optionC": "Memory leak",
+      "optionD": "Garbage collection",
+      "correctIndex": 2
+    },
+    {
+      "enemyId": "outofmemory",
+      "question": "Why can OutOfMemoryError occur even with a garbage collector?",
+      "optionA": "GC does not exist in Java",
+      "optionB": "Reachable objects are not collected",
+      "optionC": "Primitives cannot be collected",
+      "optionD": "Strings never use memory",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "outofmemory",
+      "question": "What does the garbage collector reclaim?",
+      "optionA": "Unreachable objects",
+      "optionB": "All objects every cycle",
+      "optionC": "Only primitive values",
+      "optionD": "Stack frames only",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "outofmemory",
+      "question": "Retaining references to unused data causes what?",
+      "optionA": "Faster programs",
+      "optionB": "Memory pressure and possible OutOfMemoryError",
+      "optionC": "NullPointerException",
+      "optionD": "ClassCastException",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "concurrentmod",
+      "question": "What exception is thrown when a collection is modified during iteration?",
+      "optionA": "IllegalStateException",
+      "optionB": "IndexOutOfBoundsException",
+      "optionC": "ConcurrentModificationException",
+      "optionD": "NullPointerException",
+      "correctIndex": 2
+    },
+    {
+      "enemyId": "concurrentmod",
+      "question": "Which loop internally uses an iterator?",
+      "optionA": "Enhanced for-loop",
+      "optionB": "while(true)",
+      "optionC": "do-while with int only",
+      "optionD": "switch statement",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "concurrentmod",
+      "question": "A safe way to remove items during iteration is?",
+      "optionA": "list.remove in foreach",
+      "optionB": "iterator.remove()",
+      "optionC": "Delete the list object",
+      "optionD": "Restart the JVM",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "concurrentmod",
+      "question": "Concurrent modification means changing a collection while what?",
+      "optionA": "Compiling",
+      "optionB": "Being iterated",
+      "optionC": "Shutting down",
+      "optionD": "Loading native code",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "classcast",
+      "question": "ClassCastException occurs when?",
+      "optionA": "Casting incompatible types at runtime",
+      "optionB": "Dividing integers",
+      "optionC": "Closing a file twice",
+      "optionD": "Using final fields",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "classcast",
+      "question": "Before casting, you should verify types using?",
+      "optionA": "instanceof",
+      "optionB": "System.exit",
+      "optionC": "Thread.sleep",
+      "optionD": "Random.nextInt",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "classcast",
+      "question": "Generics in Java help prevent what at compile time?",
+      "optionA": "Syntax errors only",
+      "optionB": "Some unsafe casts",
+      "optionC": "All runtime errors",
+      "optionD": "Network timeouts",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "classcast",
+      "question": "Casting Object to String without checking can cause?",
+      "optionA": "ClassCastException",
+      "optionB": "StackOverflowError",
+      "optionC": "InterruptedException",
+      "optionD": "ParseException",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "arrayindex",
+      "question": "ArrayIndexOutOfBoundsException happens when?",
+      "optionA": "Index is outside valid range",
+      "optionB": "Array is null only",
+      "optionC": "Array is empty only",
+      "optionD": "Array is final",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "arrayindex",
+      "question": "Valid indices for an array of length 4 are?",
+      "optionA": "0 through 4",
+      "optionB": "0 through 3",
+      "optionC": "1 through 4",
+      "optionD": "Any positive integer",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "arrayindex",
+      "question": "Using length as an index is?",
+      "optionA": "Always safe",
+      "optionB": "Out of bounds",
+      "optionC": "Required by Java",
+      "optionD": "Same as last element",
+      "correctIndex": 1
+    },
+    {
+      "enemyId": "arrayindex",
+      "question": "Bounds checking protects against?",
+      "optionA": "Invalid memory access via bad indices",
+      "optionB": "Null references only",
+      "optionC": "Deadlocks only",
+      "optionD": "Syntax errors",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "illegalstate",
+      "question": "IllegalStateException indicates?",
+      "optionA": "Operation invalid for current object state",
+      "optionB": "Wrong array index",
+      "optionC": "Network failure",
+      "optionD": "Missing semicolon",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "illegalstate",
+      "question": "Calling Iterator.next() after exhaustion can throw?",
+      "optionA": "NoSuchElementException",
+      "optionB": "IllegalStateException only",
+      "optionC": "ClassCastException",
+      "optionD": "SecurityException",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "illegalstate",
+      "question": "State-dependent methods require?",
+      "optionA": "Correct object state before call",
+      "optionB": "Larger heap",
+      "optionC": "Native compilation",
+      "optionD": "Multiple threads only",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "illegalstate",
+      "question": "Using a closed resource often causes?",
+      "optionA": "IllegalStateException or similar",
+      "optionB": "Faster performance",
+      "optionC": "Automatic reopen",
+      "optionD": "Null only on primitives",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "deadlock",
+      "question": "Deadlock occurs when threads?",
+      "optionA": "Wait for each other forever",
+      "optionB": "Finish too quickly",
+      "optionC": "Share read-only data",
+      "optionD": "Use immutable objects",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "deadlock",
+      "question": "A classic deadlock needs circular?",
+      "optionA": "Waiting for locks",
+      "optionB": "Garbage collection",
+      "optionC": "Inheritance",
+      "optionD": "Compilation",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "deadlock",
+      "question": "Goetz et al. recommend avoiding deadlock by?",
+      "optionA": "Lock ordering and timeouts",
+      "optionB": "Disabling threads",
+      "optionC": "Using only static methods",
+      "optionD": "Removing synchronized",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "deadlock",
+      "question": "Two threads each holding one lock and waiting for the other is?",
+      "optionA": "Deadlock",
+      "optionB": "Race condition only",
+      "optionC": "Memory leak",
+      "optionD": "Stack overflow",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "racecondition",
+      "question": "Race condition outcome depends on?",
+      "optionA": "Unpredictable thread timing",
+      "optionB": "Compiler version only",
+      "optionC": "File encoding",
+      "optionD": "Package name",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "racecondition",
+      "question": "Synchronization helps prevent?",
+      "optionA": "Race conditions on shared mutable state",
+      "optionB": "All exceptions",
+      "optionC": "Slow I/O only",
+      "optionD": "Syntax errors",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "racecondition",
+      "question": "Check-then-act without synchronization can be?",
+      "optionA": "Unsafe under concurrency",
+      "optionB": "Always faster and safe",
+      "optionC": "Required in Java 21",
+      "optionD": "Illegal syntax",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "racecondition",
+      "question": "Java Concurrency in Practice is by?",
+      "optionA": "Goetz et al.",
+      "optionB": "Hoare only",
+      "optionC": "Oracle marketing",
+      "optionD": "Wikipedia editors",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "bufferoverflow",
+      "question": "Buffer overflow in native code can?",
+      "optionA": "Corrupt adjacent memory",
+      "optionB": "Only affect Java heap",
+      "optionC": "Never happen on JVM",
+      "optionD": "Improve security",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "bufferoverflow",
+      "question": "Bounds-checked Java arrays help avoid?",
+      "optionA": "Some out-of-bounds writes in Java code",
+      "optionB": "All native bugs",
+      "optionC": "Deadlocks",
+      "optionD": "Class loading errors",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "bufferoverflow",
+      "question": "Writing past buffer end in C can overwrite?",
+      "optionA": "Other data structures",
+      "optionB": "Only the same variable",
+      "optionC": "Nothing harmful",
+      "optionD": "Compile-time constants",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "bufferoverflow",
+      "question": "Safe languages still need care when using?",
+      "optionA": "JNI and native libraries",
+      "optionB": "Integer addition",
+      "optionC": "Comments",
+      "optionD": "Whitespace",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "unsupportedoperation",
+      "question": "UnsupportedOperationException is common on?",
+      "optionA": "Immutable collection modifications",
+      "optionB": "All loops",
+      "optionC": "Every constructor",
+      "optionD": "Primitive assignment",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "unsupportedoperation",
+      "question": "Arrays.asList returns a list that?",
+      "optionA": "May not support structural changes",
+      "optionB": "Is always growable",
+      "optionC": "Is always thread-safe",
+      "optionD": "Cannot be read",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "unsupportedoperation",
+      "question": "Calling add on an unmodifiable list throws?",
+      "optionA": "UnsupportedOperationException",
+      "optionB": "NullPointerException",
+      "optionC": "IOException",
+      "optionD": "TimeoutException",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "unsupportedoperation",
+      "question": "Effective Java warns about?",
+      "optionA": "Optional vs null and collection contracts",
+      "optionB": "Using only float",
+      "optionC": "Avoiding all interfaces",
+      "optionD": "Never using generics",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "securityexception",
+      "question": "SecurityException relates to?",
+      "optionA": "Unauthorized access to protected operations",
+      "optionB": "Array bounds",
+      "optionC": "Stack depth",
+      "optionD": "Parse failures",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "securityexception",
+      "question": "Java SecurityManager (legacy) could throw?",
+      "optionA": "SecurityException on policy violation",
+      "optionB": "Only compile errors",
+      "optionC": "Only I/O errors",
+      "optionD": "Only null errors",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "securityexception",
+      "question": "Access control checks protect?",
+      "optionA": "Sensitive operations and resources",
+      "optionB": "Only syntax highlighting",
+      "optionC": "Only comments",
+      "optionD": "Only stack traces",
+      "correctIndex": 0
+    },
+    {
+      "enemyId": "securityexception",
+      "question": "Principle of least privilege means?",
+      "optionA": "Grant only needed permissions",
+      "optionB": "Grant all permissions",
+      "optionC": "Disable all checks",
+      "optionD": "Run as root always",
+      "correctIndex": 0
+    }
+  ]
+}

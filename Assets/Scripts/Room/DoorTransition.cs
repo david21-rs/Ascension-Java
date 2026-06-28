@@ -1,63 +1,94 @@
+// Moves the player into the next room when they walk through a cleared door.
+
 using UnityEngine;
 
 public class DoorTransition : MonoBehaviour
 {
+    private const float TransitionCooldown = 0.75f;
+
     [Header("Transition Settings")]
     [SerializeField] private Transform targetSpawnPoint; 
     [SerializeField] private Room targetRoom;            
     
     [Header("Debug")]
-    [SerializeField] private Room currentRoom; // Visible in Inspector for debugging
+    [SerializeField] private Room currentRoom;
+
+    private static float lastTransitionTime;
 
     private void Start()
     {
-        // 1. Auto-Find Strategy
         if (currentRoom == null)
-        {
             currentRoom = GetComponentInParent<Room>();
-        }
 
-        // 2. Verification
         if (currentRoom != null)
         {
             Debug.Log($"✅ Door '{name}' successfully linked to Room: {currentRoom.name}");
         }
         else
         {
-            Debug.LogError($"❌ CRITICAL: Door '{name}' cannot find a 'Room' script on parent '{transform.parent.name}'!");
+            Debug.LogWarning($"Door '{name}' has no linked Room and will be ignored.");
         }
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other) => TryTransition(other);
+
+    void OnTriggerStay(Collider other) => TryTransition(other);
+
+    private void TryTransition(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            // SAFETY LOCK: If we don't know what room we are in, DO NOT OPEN.
-            if (currentRoom == null)
-            {
-                Debug.LogError($"⛔ TELEPORT FAILED: This door is inside '{transform.parent.name}', but that object has no 'Room' script!");
-                return;
-            }
+        if (!other.CompareTag("Player"))
+            return;
 
-            // LOGIC LOCK: If enemies are alive, DO NOT OPEN.
-            if (!currentRoom.IsRoomCleared)
-            {
-                Debug.Log("⛔ ACCESS DENIED: Room is not cleared yet.");
-                return; 
-            }
+        if (currentRoom == null)
+            return;
 
-            // If we get here, it is safe to teleport
-            TeleportPlayer(other);
-        }
+        if (!GameplayStateManager.CanSimulate())
+            return;
+
+        if (!currentRoom.IsRoomCleared)
+            return;
+
+        if (Time.time - lastTransitionTime < TransitionCooldown)
+            return;
+
+        TeleportPlayer(other);
+    }
+
+    public void Configure(Room sourceRoom, Room nextRoom, Transform nextSpawnPoint)
+    {
+        currentRoom = sourceRoom;
+        targetRoom = nextRoom;
+        targetSpawnPoint = nextSpawnPoint;
     }
 
     private void TeleportPlayer(Collider player)
     {
-        player.transform.position = targetSpawnPoint.position;
-            
-        if (targetRoom != null)
+        if (targetSpawnPoint == null)
         {
-            targetRoom.StartRoom();
+            Debug.LogWarning($"Door '{name}' has no target spawn point.");
+            return;
         }
+
+        Rigidbody rb = player.attachedRigidbody;
+        if (rb != null)
+            rb.linearVelocity = Vector3.zero;
+
+        lastTransitionTime = Time.time;
+        player.transform.position = targetSpawnPoint.position;
+        PlayerFloorSnap.Snap(player.transform);
+
+        PlayerGroundLock groundLock = player.GetComponent<PlayerGroundLock>();
+        groundLock?.ForceSnapNow();
+
+        if (rb != null)
+        {
+            rb.position = player.transform.position;
+            rb.linearVelocity = Vector3.zero;
+        }
+
+        player.GetComponent<PlayerProceduralAnim>()?.ResetPoseImmediate();
+
+        if (targetRoom != null && GameplayStateManager.CanSimulate())
+            targetRoom.StartRoom();
     }
 }

@@ -1,0 +1,49 @@
+{
+  "pool": [
+    {
+      "id": "fragment_small",
+      "displayName": "+15 Fragments",
+      "fragmentAmount": 15
+    },
+    {
+      "id": "fragment_large",
+      "displayName": "+40 Fragments",
+      "fragmentAmount": 40
+    },
+    {
+      "id": "damage_boost_small",
+      "displayName": "+10% Damage",
+      "damagePercent": 0.1
+    },
+    {
+      "id": "damage_boost_large",
+      "displayName": "+25% Damage",
+      "damagePercent": 0.25
+    },
+    {
+      "id": "speed_boost_small",
+      "displayName": "+10% Speed",
+      "speedPercent": 0.1
+    },
+    {
+      "id": "speed_boost_large",
+      "displayName": "+20% Speed",
+      "speedPercent": 0.2
+    },
+    {
+      "id": "health_up",
+      "displayName": "+1 Max HP",
+      "maxHpBonus": 1
+    },
+    {
+      "id": "cooldown_reduction",
+      "displayName": "-15% Cooldown",
+      "cooldownPercent": 0.15
+    }
+  ],
+  "damageBoostSmallMax": 3,
+  "damageBoostLargeMax": 2,
+  "speedBoostSmallMax": 3,
+  "speedBoostLargeMax": 2,
+  "cooldownReductionMax": 2
+}

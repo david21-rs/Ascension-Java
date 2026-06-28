@@ -1,9 +1,11 @@
+// Flashes the mesh white briefly when this entity takes damage.
+
 using UnityEngine;
-using System.Collections; // Required for Coroutines
+using System.Collections;
 
 public class DamageFlash : MonoBehaviour
 {
-    [SerializeField] private Renderer modelRenderer; // The 3D mesh to change color
+    [SerializeField] private Renderer modelRenderer;
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float flashDuration = 0.1f;
 
@@ -13,26 +15,20 @@ public class DamageFlash : MonoBehaviour
 
     void Start()
     {
-        // 1. Setup references
         if (modelRenderer == null)
             modelRenderer = GetComponentInChildren<Renderer>();
 
-        // 2. Grab the material and save the original color
         if (modelRenderer != null)
         {
-            targetMaterial = modelRenderer.material; // Gets a copy of the material
+            targetMaterial = modelRenderer.material;
             originalColor = targetMaterial.color;
         }
 
-        // 3. Listen for damage
         Health health = GetComponent<Health>();
         if (health != null)
-        {
             health.OnHealthChanged.AddListener(OnTakeDamage);
-        }
     }
 
-    // We only care that damage happened, we ignore the float value here
     void OnTakeDamage(float healthPercent)
     {
         Flash();
@@ -40,7 +36,6 @@ public class DamageFlash : MonoBehaviour
 
     void Flash()
     {
-        // If already flashing, stop the old one to restart
         if (flashRoutine != null)
             StopCoroutine(flashRoutine);
 
@@ -49,15 +44,10 @@ public class DamageFlash : MonoBehaviour
 
     IEnumerator FlashRoutine()
     {
-        // Swap to flash color
         if (targetMaterial != null)
         {
             targetMaterial.color = flashColor;
-            
-            // Wait for a fraction of a second
             yield return new WaitForSeconds(flashDuration);
-
-            // Return to normal
             targetMaterial.color = originalColor;
         }
     }

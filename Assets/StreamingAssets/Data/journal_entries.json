@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "id": "classcast",
+      "name": "ClassCastException",
+      "concept": "Forcing incompatible type conversions at runtime.",
+      "behavior": "ClassCast mimics your last used weapon and corrupts into other forms. Below 30% HP it frenzies permanently.",
+      "weakness": "Predict its mimic cycle and avoid letting it copy strong patterns.",
+      "educationalNote": "A cast tells the compiler to treat a reference as another type. If the object is not compatible, the JVM throws ClassCastException at runtime. Use instanceof before casting (Bloch, Effective Java, 3rd ed., 2018, Item 61).",
+      "source": "Bloch, Effective Java, 2018, Item 61"
+    },
+    {
+      "id": "arrayindex",
+      "name": "ArrayIndexOutOfBoundsException",
+      "concept": "Accessing an array with an invalid index.",
+      "behavior": "Displays a random index, moves via valid slots, or charges on invalid access and stuns itself on walls.",
+      "weakness": "Bait charges into walls and strike segments from the tail upward.",
+      "educationalNote": "Array indices range from 0 to length-1. Access outside that range throws ArrayIndexOutOfBoundsException (Java Language Specification, 2024, Arrays).",
+      "source": "Gosling et al., Java Language Specification, 2024"
+    },
+    {
+      "id": "illegalstate",
+      "name": "IllegalStateException",
+      "concept": "An operation that does not make sense for the object current state.",
+      "behavior": "Alternates valid and invalid states. Invalid state is faster but takes double damage. Yellow transition can heal if not interrupted.",
+      "weakness": "Burst damage during invalid state or cancel the heal during yellow transition.",
+      "educationalNote": "IllegalStateException signals that a method was called at the wrong time relative to object state (Bloch, Effective Java, 2018, Item 69).",
+      "source": "Bloch, Effective Java, 2018, Item 69"
+    },
+    {
+      "id": "deadlock",
+      "name": "Deadlock",
+      "concept": "Two threads blocked forever waiting for each other.",
+      "behavior": "Spawns as a pair linked by a chain. Kill one and you have a few seconds to finish the other before it respawns at reduced health.",
+      "weakness": "Focus one down, then finish the survivor during the respawn window.",
+      "educationalNote": "Deadlock requires circular waiting for locks. Lock ordering and timeouts reduce risk (Goetz et al., Java Concurrency in Practice, 2006, Chapter 10).",
+      "source": "Goetz et al., Java Concurrency in Practice, 2006, Ch. 10"
+    },
+    {
+      "id": "racecondition",
+      "name": "Race Condition",
+      "concept": "Outcome depends on unpredictable timing of concurrent operations.",
+      "behavior": "Speed changes randomly every 0.5s. Attack animation and hitbox are desynced by 0.5s. Slow field halves player speed.",
+      "weakness": "Area attacks and attacking during slow speed phases.",
+      "educationalNote": "Race conditions arise when multiple threads access shared mutable state without proper synchronization (Goetz et al., 2006, Chapter 2).",
+      "source": "Goetz et al., Java Concurrency in Practice, 2006, Ch. 2"
+    },
+    {
+      "id": "bufferoverflow",
+      "name": "Buffer Overflow",
+      "concept": "Writing past allocated memory corrupts other data.",
+      "behavior": "Leaves damaging corruption tiles. At 50% health trails widen and freeze. At 20% fills the room in a spiral.",
+      "weakness": "Kill quickly and control arena space.",
+      "educationalNote": "In native code, writing beyond a buffer boundary can overwrite adjacent memory. Java bounds checks arrays; JNI code must still be careful (Oracle Java SE Documentation, JNI Specification).",
+      "source": "Oracle, JNI Specification, 2024"
+    },
+    {
+      "id": "unsupportedoperation",
+      "name": "UnsupportedOperationException",
+      "concept": "An operation is not allowed on this implementation.",
+      "behavior": "Rotates supported attack type every 5 seconds. Blocks and counters unsupported player actions. Below 30% HP all attacks are rejected with periodic shield breaks.",
+      "weakness": "Use only the supported attack shown by the green icon.",
+      "educationalNote": "Many unmodifiable collections throw UnsupportedOperationException on structural modification (Java Collections Framework Documentation, 2024).",
+      "source": "Oracle, Java Collections Framework, 2024"
+    },
+    {
+      "id": "securityexception",
+      "name": "SecurityException",
+      "concept": "Unauthorized access to a protected resource.",
+      "behavior": "Frontal shield blocks damage. Kill authentication tokens for temporary authorized access. Admin override at 25% HP enables 360 shield until tokens die.",
+      "weakness": "Circle behind the shield or kill tokens quickly during authorized windows.",
+      "educationalNote": "SecurityException indicates a security policy blocked an operation (Java Language Specification, 2024, Exceptions).",
+      "source": "Gosling et al., Java Language Specification, 2024"
+    },
+    {
+      "id": "boss_garbagecollector",
+      "name": "The Garbage Collector",
+      "concept": "Automatic memory management in the JVM.",
+      "behavior": "Three phases: mark-sweep, stop-the-world pause, heap defragmentation, and desperation memory fill.",
+      "weakness": "Learn attack patterns and DPS during vulnerable windows.",
+      "educationalNote": "Garbage collection reclaims unreachable objects so programs need not manually free memory (Oracle, Java Garbage Collection Tuning Guide, 2024).",
+      "source": "Oracle, Garbage Collection Tuning Guide, 2024",
+      "lore": "The collector cleans what programs forget. You proved even cleaners can be fought."
+    },
+    {
+      "id": "boss_jvm",
+      "name": "The JVM",
+      "concept": "The runtime that executes Java bytecode.",
+      "behavior": "Phases mirror interpretation, JIT compilation, and native optimization. Mimics your last used weapon and adapts strategy every 5 seconds.",
+      "weakness": "Vary tactics and interrupt System.exit weak points.",
+      "educationalNote": "The JVM interprets bytecode and may compile hot methods to native code for performance (Oracle, JVM Specification, 2024).",
+      "source": "Oracle, JVM Specification, 2024",
+      "lore": "The machine that runs the language stared back. You terminated it anyway."
+    },
+    {
+      "id": "boss_java",
+      "name": "Java",
+      "concept": "The Java programming language personified.",
+      "behavior": "Four version phases culminating in Full Stack Execution cycling all prior attacks. Below 5% HP triggers System.out.println(Goodbye) once.",
+      "weakness": "Memorize phase 4 attack order and burst during desperation.",
+      "educationalNote": "Java evolves through specification updates while maintaining backward compatibility goals (Java Language Specification, 2024).",
+      "source": "Gosling et al., Java Language Specification, 2024",
+      "lore": "The language itself stood before you. The runtime is complete."
+    }
+  ]
+}

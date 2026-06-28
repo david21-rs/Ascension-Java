@@ -1,0 +1,73 @@
+{
+  "bossDialogues": [
+    {
+      "bossId": "boss_garbagecollector",
+      "npcLines": [
+        {
+          "npcId": "gosling",
+          "speakerName": "James Gosling",
+          "firstVisitLine": "You beat the Garbage Collector. That thing was based on Java automatic memory management. Without it every program would leak until the JVM ran out. Turns out it can also punch you.",
+          "returnLine": "GC down. Memory reclaimed."
+        },
+        {
+          "npcId": "bloch",
+          "speakerName": "Joshua Bloch",
+          "firstVisitLine": "Collectors only free unreachable objects. You made the boss unreachable. Good reference discipline.",
+          "returnLine": "Still unreachable. Good."
+        },
+        {
+          "npcId": "liskov",
+          "speakerName": "Barbara Liskov",
+          "firstVisitLine": "Automatic reclamation is a contract: stop referencing what you do not need. You upheld your end against something that did not.",
+          "returnLine": "The collector taught memory contracts well."
+        }
+      ]
+    },
+    {
+      "bossId": "boss_jvm",
+      "npcLines": [
+        {
+          "npcId": "gosling",
+          "speakerName": "James Gosling",
+          "firstVisitLine": "You shut down the JVM. That runtime loads classes, interprets bytecode, and JIT-compiles hot code. Beating it means you understand execution, not just syntax.",
+          "returnLine": "Runtime terminated. You survived compilation."
+        },
+        {
+          "npcId": "bloch",
+          "speakerName": "Joshua Bloch",
+          "firstVisitLine": "HotSpot optimizes what you repeat. You stopped repeating losing patterns. That is how you beat adaptive code.",
+          "returnLine": "Optimization cannot save a bad strategy."
+        },
+        {
+          "npcId": "liskov",
+          "speakerName": "Barbara Liskov",
+          "firstVisitLine": "The JVM enforces behavior at runtime. You met the contract with stronger behavior of your own.",
+          "returnLine": "Interpreter down. Subtypes still hold."
+        }
+      ]
+    },
+    {
+      "bossId": "boss_java",
+      "npcLines": [
+        {
+          "npcId": "gosling",
+          "speakerName": "James Gosling",
+          "firstVisitLine": "You defeated Java itself. The language, the specs, the versions, all of it. Programs end, but what you learned does not.",
+          "returnLine": "Runtime complete. Keep building."
+        },
+        {
+          "npcId": "bloch",
+          "speakerName": "Joshua Bloch",
+          "firstVisitLine": "Languages evolve. You evolved faster than four major releases in one fight. Effective learning beats nostalgia.",
+          "returnLine": "Java endures. So will you."
+        },
+        {
+          "npcId": "liskov",
+          "speakerName": "Barbara Liskov",
+          "firstVisitLine": "Substitution, contracts, concurrency: you used them all. The final boss was the whole curriculum.",
+          "returnLine": "Program terminated successfully."
+        }
+      ]
+    }
+  ]
+}

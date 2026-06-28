@@ -1,0 +1,13 @@
+{
+    "name": "SyntaxRealm.Tests",
+    "references": [
+        "SyntaxRealm.Runtime"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

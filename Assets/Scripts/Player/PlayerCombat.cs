@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class PlayerCombat : MonoBehaviour
 {
@@ -23,75 +24,153 @@ public class PlayerCombat : MonoBehaviour
 
     [Header("Visuals")]
     [SerializeField] private GameObject attackEffectPrefab;
-    // CHANGE 1: Swapped Animator for our new script
-    [SerializeField] private PlayerProceduralAnim animScript; 
+    [SerializeField] private PlayerProceduralAnim animScript;
 
     private PlayerMovement movement;
-    private PlayerInputActions inputActions;
-    private float attackCooldownRemaining;
-    private float specialCooldownRemaining;
-    private float castCooldownRemaining;
+    private PlayerInventory inventory;
+    private WeaponController weaponController;
+    private PlayerInputProvider inputProvider;
+    private InputAction attackAction;
+    private InputAction specialAction;
+    private InputAction castAction;
+    private bool combatHandlersRegistered;
 
     void Awake()
     {
         movement = GetComponent<PlayerMovement>();
-        inputActions = new PlayerInputActions();
-        
+        inventory = GetComponent<PlayerInventory>();
+        weaponController = GetComponent<WeaponController>();
+        inputProvider = GetComponent<PlayerInputProvider>();
+        if (inputProvider == null)
+            inputProvider = gameObject.AddComponent<PlayerInputProvider>();
+
+        attackAction = inputProvider.AttackAction;
+        specialAction = inputProvider.SpecialAction;
+        castAction = inputProvider.CastAction;
         if (animScript == null) animScript = GetComponent<PlayerProceduralAnim>();
+
+        if (enemyLayer.value == 0)
+            enemyLayer = LayerMask.GetMask("Enemy");
     }
+
+    private float attackCooldownRemaining;
+    private float specialCooldownRemaining;
+    private float castCooldownRemaining;
+    private bool attackCommittedThisFrame;
+
+    public bool WasAttackCommittedThisFrame => attackCommittedThisFrame;
 
     private void OnEnable()
     {
-        inputActions.Player.Attack.performed += OnAttackPerformed;
-        inputActions.Player.Special.performed += OnSpecialPerformed;
-        inputActions.Player.Cast.performed += OnCastPerformed; 
-        inputActions.Player.Attack.Enable();
-        inputActions.Player.Special.Enable();
-        inputActions.Player.Cast.Enable(); 
+        CacheInputActions();
+        RegisterCombatHandlers();
+    }
+
+    private void CacheInputActions()
+    {
+        if (inputProvider == null)
+            inputProvider = GetComponent<PlayerInputProvider>();
+
+        if (inputProvider == null) return;
+
+        attackAction = inputProvider.AttackAction;
+        specialAction = inputProvider.SpecialAction;
+        castAction = inputProvider.CastAction;
     }
 
     private void OnDisable()
     {
-        inputActions.Player.Attack.performed -= OnAttackPerformed;
-        inputActions.Player.Special.performed -= OnSpecialPerformed;
-        inputActions.Player.Cast.performed -= OnCastPerformed; 
-        inputActions.Player.Attack.Disable();
-        inputActions.Player.Special.Disable();
-        inputActions.Player.Cast.Disable(); 
+        UnregisterCombatHandlers();
+    }
+
+    private void RegisterCombatHandlers()
+    {
+        if (combatHandlersRegistered) return;
+        if (attackAction == null || specialAction == null || castAction == null) return;
+
+        attackAction.performed += OnAttackPerformed;
+        specialAction.performed += OnSpecialPerformed;
+        castAction.performed += OnCastPerformed;
+        combatHandlersRegistered = true;
+    }
+
+    private void UnregisterCombatHandlers()
+    {
+        if (!combatHandlersRegistered) return;
+
+        if (attackAction != null)
+            attackAction.performed -= OnAttackPerformed;
+        if (specialAction != null)
+            specialAction.performed -= OnSpecialPerformed;
+        if (castAction != null)
+            castAction.performed -= OnCastPerformed;
+
+        combatHandlersRegistered = false;
     }
 
     void Update()
     {
+        attackCommittedThisFrame = false;
         if (attackCooldownRemaining > 0) attackCooldownRemaining -= Time.deltaTime;
         if (specialCooldownRemaining > 0) specialCooldownRemaining -= Time.deltaTime;
         if (castCooldownRemaining > 0) castCooldownRemaining -= Time.deltaTime;
     }
 
+    private bool IsBlocked()
+    {
+        if (!GameplayStateManager.CanControlPlayer()) return true;
+        return movement != null && movement.IsStunned;
+    }
+
     private void OnAttackPerformed(InputAction.CallbackContext context)
     {
+        if (IsBlocked()) return;
+        attackCommittedThisFrame = true;
+
+        if (weaponController != null)
+        {
+            weaponController.Attack();
+            return;
+        }
+
         if (attackCooldownRemaining <= 0) PerformAttack();
     }
 
     private void OnSpecialPerformed(InputAction.CallbackContext context)
     {
+        if (IsBlocked()) return;
+
+        if (weaponController != null)
+        {
+            weaponController.PerformHeavyAttack();
+            return;
+        }
+
         if (specialCooldownRemaining <= 0) PerformSpecialAttack();
     }
-    
+
     private void OnCastPerformed(InputAction.CallbackContext context)
     {
+        if (IsBlocked()) return;
         if (castCooldownRemaining <= 0) PerformCast();
     }
 
     private void PerformCast()
     {
+        if (!GameplayStateManager.CanControlPlayer()) return;
+
         castCooldownRemaining = castCooldown;
+        if (animScript == null)
+            animScript = GetComponent<PlayerProceduralAnim>();
+        animScript?.RefreshRig();
+        animScript?.TriggerCast();
 
-        // CHANGE 2: Trigger Cast Animation
-        if (animScript != null) animScript.TriggerCast();
-
-        Vector3 direction = movement.GetFacingDirection();
-        Vector3 spawnPos = transform.position + direction * projectileSpawnOffset;
-        spawnPos.y = transform.position.y; 
+        if (movement == null)
+            movement = GetComponent<PlayerMovement>();
+        Vector3 direction = movement != null
+            ? movement.GetAimDirection(includeVertical: true)
+            : transform.forward;
+        Vector3 spawnPos = transform.position + Vector3.up * 0.5f + direction * projectileSpawnOffset;
 
         if (projectilePrefab != null)
         {
@@ -99,64 +178,76 @@ public class PlayerCombat : MonoBehaviour
             Projectile proj = projectile.GetComponent<Projectile>();
             if (proj != null) proj.Initialize(direction);
         }
-        Debug.Log("Cast Projectile!");
     }
-    
+
     private void PerformAttack()
     {
         attackCooldownRemaining = attackCooldown;
-        
-        // CHANGE 3: Trigger Attack Animation
-        if (animScript != null) animScript.TriggerAttack();
+        if (animScript != null) animScript.TriggerAttack(0);
 
-        Vector3 attackDirection = movement.GetFacingDirection();
-        Vector3 attackPosition = transform.position + attackDirection * attackRange;
-        Collider[] hits = Physics.OverlapSphere(attackPosition, attackRadius, enemyLayer);
+        float damage = attackDamage;
+        if (inventory != null)
+            damage = inventory.ModifyOutgoingDamage(damage);
 
-        foreach (Collider hit in hits)
-        {
-            Health enemyHealth = hit.GetComponent<Health>();
-            if (enemyHealth != null) enemyHealth.TakeDamage(attackDamage);
-        }
+        Vector3 attackDirection = movement.GetAimDirection(includeVertical: true);
+        Vector3 attackPosition = transform.position + Vector3.up * 0.5f + attackDirection * attackRange;
 
-        if (attackEffectPrefab != null)
-            Instantiate(attackEffectPrefab, attackPosition, Quaternion.identity);
-        Debug.Log("Attack!");
+        ApplyDamageInRadius(attackPosition, attackRadius, damage, attackDirection);
     }
 
     private void PerformSpecialAttack()
     {
         specialCooldownRemaining = specialCooldown;
+        if (animScript != null) animScript.TriggerAttack(2);
 
-        // CHANGE 4: Use Cast animation for special too, or make a new one
-        if (animScript != null) animScript.TriggerCast(); 
+        float damage = specialDamage;
+        if (inventory != null)
+            damage = inventory.ModifyOutgoingDamage(damage);
 
-        Vector3 attackDirection = movement.GetFacingDirection();
-        Vector3 attackPosition = transform.position + attackDirection * specialRange;
-        Collider[] hits = Physics.OverlapSphere(attackPosition, specialRadius, enemyLayer);
+        Vector3 attackDirection = movement.GetAimDirection(includeVertical: true);
+        Vector3 attackPosition = transform.position + Vector3.up * 0.5f + attackDirection * specialRange;
 
-        foreach (Collider hit in hits)
-        {
-            Health enemyHealth = hit.GetComponent<Health>();
-            if (enemyHealth != null) enemyHealth.TakeDamage(specialDamage);
-        }
+        ApplyDamageInRadius(attackPosition, specialRadius, damage, attackDirection);
 
         if (attackEffectPrefab != null)
         {
             GameObject effect = Instantiate(attackEffectPrefab, attackPosition, Quaternion.identity);
             effect.transform.localScale = Vector3.one * 2;
         }
-        Debug.Log("Special Attack!");
     }
+
+    private void ApplyDamageInRadius(Vector3 center, float radius, float damage, Vector3 direction)
+    {
+        Collider[] hits = CombatHitUtility.OverlapEnemies(center, radius, enemyLayer);
+        HashSet<IDamageable> enemiesHitThisSwing = new HashSet<IDamageable>();
+
+        foreach (Collider hit in hits)
+        {
+            IDamageable damageableTarget = ResolveDamageTarget(hit);
+            if (damageableTarget == null || enemiesHitThisSwing.Contains(damageableTarget))
+                continue;
+
+            damageableTarget.TakeDamage(damage);
+            enemiesHitThisSwing.Add(damageableTarget);
+            CombatTextManager.ShowDamage(hit.transform.position, damage);
+
+            if (inventory != null)
+                inventory.OnHit(damageableTarget, hit.transform.position);
+        }
+
+        if (attackEffectPrefab != null)
+            Instantiate(attackEffectPrefab, center, Quaternion.identity);
+    }
+
+    private static IDamageable ResolveDamageTarget(Collider hit) => CombatHitUtility.ResolveDamageTarget(hit);
 
     void OnDrawGizmosSelected()
     {
         if (movement == null) movement = GetComponent<PlayerMovement>();
         if (movement == null) return;
-        Vector3 direction = movement.GetFacingDirection();
+        Vector3 direction = movement.GetAimDirection(includeVertical: true);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + direction * attackRange, attackRadius);
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(transform.position + direction * specialRange, specialRadius);
+        Vector3 attackPosition = transform.position + direction * attackRange;
+        Gizmos.DrawWireSphere(attackPosition, attackRadius);
     }
 }
