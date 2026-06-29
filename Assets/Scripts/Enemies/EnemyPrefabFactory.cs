@@ -6,6 +6,42 @@ public static class EnemyPrefabFactory
     private static readonly System.Collections.Generic.Dictionary<string, GameObject> cache
         = new System.Collections.Generic.Dictionary<string, GameObject>();
 
+    public static GameObject[] MergeAssignedPrefabs(GameObject[] assigned, GameObject[] factoryRoster)
+    {
+        if (factoryRoster == null || factoryRoster.Length == 0)
+            return assigned;
+
+        if (assigned == null || assigned.Length == 0)
+            return factoryRoster;
+
+        var assignedById = new System.Collections.Generic.Dictionary<string, GameObject>();
+        foreach (GameObject prefab in assigned)
+        {
+            if (prefab == null) continue;
+            string id = EnemyRegistry.GetJournalId(prefab);
+            if (!string.IsNullOrEmpty(id))
+                assignedById[id] = prefab;
+        }
+
+        var merged = new GameObject[factoryRoster.Length];
+        for (int i = 0; i < factoryRoster.Length; i++)
+        {
+            GameObject factoryPrefab = factoryRoster[i];
+            if (factoryPrefab == null)
+            {
+                merged[i] = null;
+                continue;
+            }
+
+            string id = EnemyRegistry.GetJournalId(factoryPrefab);
+            merged[i] = !string.IsNullOrEmpty(id) && assignedById.TryGetValue(id, out GameObject assetPrefab)
+                ? assetPrefab
+                : factoryPrefab;
+        }
+
+        return merged;
+    }
+
     public static GameObject[] GetAllEnemyPrefabs()
     {
         return new[]
@@ -54,10 +90,7 @@ public static class EnemyPrefabFactory
         root.tag = "Enemy";
         root.layer = LayerMask.NameToLayer("Enemy");
 
-        GameObject body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        body.transform.SetParent(root.transform, false);
-        body.GetComponent<Renderer>().material.color = color;
-        Object.Destroy(body.GetComponent<Collider>());
+        EnemyVisualBuilder.Apply(root, id, color);
 
         CapsuleCollider col = root.AddComponent<CapsuleCollider>();
         col.height = 2f;
@@ -68,10 +101,10 @@ public static class EnemyPrefabFactory
         rb.mass = 8f;
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
+        root.SetActive(false);
         root.AddComponent(scriptType);
         root.AddComponent<EnemyUnstuckController>();
         root.AddComponent<EnemyGroundSnap>();
-        root.SetActive(false);
         Object.DontDestroyOnLoad(root);
         cache[id] = root;
         return root;
@@ -98,10 +131,10 @@ public static class EnemyPrefabFactory
         rb.mass = 500f;
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
+        root.SetActive(false);
         root.AddComponent(scriptType);
         root.AddComponent<EnemyUnstuckController>();
         root.AddComponent<EnemyGroundSnap>();
-        root.SetActive(false);
         Object.DontDestroyOnLoad(root);
         cache[key] = root;
         return root;

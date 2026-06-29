@@ -61,22 +61,81 @@ public static class EnemyRegistry
         if (obj == null || !obj.activeInHierarchy)
             return false;
 
+        CMClone clone = obj.GetComponent<CMClone>();
+        if (clone != null)
+            return clone.ParentEnemy != null && !clone.ParentEnemy.IsDead;
+
         if (!HasLivingEnemyComponent(obj))
             return false;
 
-        IHealthReadable health = obj.GetComponent<IHealthReadable>();
+        if (IsExplicitlyDead(obj))
+            return false;
+
+        IHealthReadable health = GetPrimaryHealth(obj);
         if (health != null && health.CurrentHealth <= 0f)
             return false;
 
+        return true;
+    }
+
+    // Room-clear checks use this so clones, splits, and linked spawns still block the exit.
+    public static bool CountsAsLivingRoomThreat(GameObject obj)
+    {
+        if (obj == null || !obj.activeInHierarchy)
+            return false;
+
+        if (obj.GetComponent<AuthToken>() != null)
+            return false;
+
+        if (obj.GetComponent<CMClone>() != null)
+            return IsEnemyAlive(obj);
+
+        if (obj.GetComponent<StackFrame>() != null)
+            return false;
+
+        return IsEnemyAlive(obj);
+    }
+
+    private static bool IsExplicitlyDead(GameObject obj)
+    {
         DeadLockEnemy deadLock = obj.GetComponent<DeadLockEnemy>();
         if (deadLock != null && deadLock.IsDead)
-            return false;
+            return true;
 
         ConcurrentModificationEnemy concurrent = obj.GetComponent<ConcurrentModificationEnemy>();
         if (concurrent != null && concurrent.IsDead)
-            return false;
+            return true;
 
-        return true;
+        GarbageCollectorBoss boss = obj.GetComponent<GarbageCollectorBoss>();
+        if (boss != null && IsBossDead(obj))
+            return true;
+
+        JVMBoss jvm = obj.GetComponent<JVMBoss>();
+        if (jvm != null && IsBossDead(obj))
+            return true;
+
+        JavaBoss java = obj.GetComponent<JavaBoss>();
+        if (java != null && IsBossDead(obj))
+            return true;
+
+        return false;
+    }
+
+    private static bool IsBossDead(GameObject obj)
+    {
+        IHealthReadable health = GetPrimaryHealth(obj);
+        return health != null && health.CurrentHealth <= 0f;
+    }
+
+    private static IHealthReadable GetPrimaryHealth(GameObject obj)
+    {
+        foreach (MonoBehaviour behaviour in obj.GetComponents<MonoBehaviour>())
+        {
+            if (behaviour is IHealthReadable readable && behaviour is not Health)
+                return readable;
+        }
+
+        return obj.GetComponent<IHealthReadable>();
     }
 
     public static string GetQuizIdForCodex(string codexId)

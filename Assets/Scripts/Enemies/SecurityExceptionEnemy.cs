@@ -27,6 +27,7 @@ public class SecurityExceptionEnemy : MonoBehaviour, IDamageable, IHealthReadabl
 
     void Awake()
     {
+        currentHealth = maxHealth;
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
     }
@@ -196,7 +197,6 @@ public class AuthToken : MonoBehaviour, IDamageable
         if (hp <= 0f)
         {
             parent?.OnTokenKilled();
-            EnemyEvents.RaiseEnemyKilled(gameObject);
             Destroy(gameObject);
         }
     }

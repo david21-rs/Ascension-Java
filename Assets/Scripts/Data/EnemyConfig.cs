@@ -45,6 +45,9 @@ public static class EnemyConfig
     // DeadLock
     public const float DeadLockRespawnWindow = 3f;
     public const float DeadLockRespawnHpPercent = 0.5f;
+    public const float DeadLockOrbitRadius = 2.5f;
+    public const float DeadLockOrbitSpeed = 0.65f;
+    public const float DeadLockMoveSpeed = 3.5f;
 
     // RaceCondition
     public const float RaceConditionSpeedChangeInterval = 0.5f;

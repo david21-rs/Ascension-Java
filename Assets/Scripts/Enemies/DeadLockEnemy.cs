@@ -9,9 +9,10 @@ public class DeadLockEnemy : MonoBehaviour, IDamageable, IHealthReadable
     private float currentHealth;
     private DeadLockEnemy partner;
     private DeadLockPairController pairCtrl;
+    private bool orbitPhaseZero;
+    internal bool OrbitPhaseZero => orbitPhaseZero;
     private Rigidbody rb;
     private Transform player;
-    private float orbitAngle;
     private bool isDead;
     private LineRenderer chainLine;
     private Renderer bodyRenderer;
@@ -22,25 +23,45 @@ public class DeadLockEnemy : MonoBehaviour, IDamageable, IHealthReadable
     public float MaxHealth => maxHealth;
     public bool IsDead => isDead;
 
-    public static DeadLockPairController SpawnPair(Vector3 center, Transform parent, GameObject prefab)
+    public static DeadLockPairController SpawnPair(Vector3 center, Transform parent, GameObject prefab, Room room)
     {
-        GameObject aObj = Object.Instantiate(prefab, center + Vector3.left * 2f, Quaternion.identity, parent);
-        GameObject bObj = Object.Instantiate(prefab, center + Vector3.right * 2f, Quaternion.identity, parent);
-        aObj.SetActive(true);
-        bObj.SetActive(true);
+        Vector3 posA = center + Vector3.left * EnemyConfig.DeadLockOrbitRadius;
+        Vector3 posB = center + Vector3.right * EnemyConfig.DeadLockOrbitRadius;
+        posA.y = center.y;
+        posB.y = center.y;
+
+        GameObject aObj = Object.Instantiate(prefab, posA, Quaternion.identity, parent);
+        GameObject bObj = Object.Instantiate(prefab, posB, Quaternion.identity, parent);
+        aObj.SetActive(false);
+        bObj.SetActive(false);
+
+        if (room != null)
+        {
+            room.RegisterEnemy(aObj);
+            room.RegisterEnemy(bObj);
+        }
+
         DeadLockEnemy a = aObj.GetComponent<DeadLockEnemy>();
         DeadLockEnemy b = bObj.GetComponent<DeadLockEnemy>();
         var ctrl = new DeadLockPairController(a, b);
-        a.Bind(ctrl, b);
-        b.Bind(ctrl, a);
+        ctrl.SetSpawnContext(center, prefab);
+        a.Bind(ctrl, b, phaseZero: true);
+        b.Bind(ctrl, a, phaseZero: false);
+
+        aObj.transform.position = room != null ? room.ClampToPlayableArea(posA) : posA;
+        bObj.transform.position = room != null ? room.ClampToPlayableArea(posB) : posB;
+
+        aObj.SetActive(true);
+        bObj.SetActive(true);
         livePairs.Add(ctrl);
         return ctrl;
     }
 
-    public void Bind(DeadLockPairController ctrl, DeadLockEnemy other)
+    public void Bind(DeadLockPairController ctrl, DeadLockEnemy other, bool phaseZero)
     {
         pairCtrl = ctrl;
         partner = other;
+        orbitPhaseZero = phaseZero;
         currentHealth = maxHealth;
     }
 
@@ -53,13 +74,19 @@ public class DeadLockEnemy : MonoBehaviour, IDamageable, IHealthReadable
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        if (rb != null)
+            rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
         bodyRenderer = GetComponentInChildren<Renderer>();
-        chainLine = gameObject.AddComponent<LineRenderer>();
+
+        chainLine = GetComponent<LineRenderer>();
+        if (chainLine == null)
+            chainLine = gameObject.AddComponent<LineRenderer>();
+
         chainLine.positionCount = 2;
         chainLine.startWidth = 0.08f;
         chainLine.endWidth = 0.08f;
-        chainLine.material = new Material(Shader.Find("Sprites/Default"));
+        if (chainLine.material == null)
+            chainLine.material = new Material(Shader.Find("Sprites/Default"));
         chainLine.startColor = chainLine.endColor = new Color(0.4f, 0.8f, 1f);
     }
 
@@ -68,12 +95,11 @@ public class DeadLockEnemy : MonoBehaviour, IDamageable, IHealthReadable
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) player = p.transform;
         EnemyHealthBar.Attach(transform, this);
-        orbitAngle = GetInstanceID() % 2 == 0 ? 0f : Mathf.PI;
     }
 
     void Update()
     {
-        if (!GameplayStateManager.CanSimulate() || isDead || partner == null) return;
+        if (!GameplayStateManager.CanSimulate() || isDead || partner == null || chainLine == null) return;
         chainLine.SetPosition(0, transform.position + Vector3.up);
         chainLine.SetPosition(1, partner.transform.position + Vector3.up);
         if (pairCtrl != null && pairCtrl.VulnerableFlash)
@@ -82,11 +108,23 @@ public class DeadLockEnemy : MonoBehaviour, IDamageable, IHealthReadable
 
     void FixedUpdate()
     {
-        if (!GameplayStateManager.CanSimulate() || isDead || partner == null) return;
-        Vector3 center = (transform.position + partner.transform.position) * 0.5f;
-        orbitAngle += Time.fixedDeltaTime * 0.8f;
-        Vector3 offset = new Vector3(Mathf.Cos(orbitAngle), 0f, Mathf.Sin(orbitAngle)) * 2.5f;
-        rb.MovePosition(Vector3.Lerp(transform.position, center + offset, 0.12f));
+        if (!GameplayStateManager.CanSimulate() || isDead || partner == null || pairCtrl == null || rb == null)
+            return;
+
+        if (pairCtrl.Leader == this)
+            pairCtrl.AdvanceOrbit(Time.fixedDeltaTime);
+
+        Vector3 target = pairCtrl.GetOrbitPosition(this);
+        target.y = rb.position.y;
+
+        RoomEnemyLink link = GetComponent<RoomEnemyLink>();
+        if (link != null && link.OwnerRoom != null)
+            target = link.OwnerRoom.ClampToPlayableArea(target);
+
+        Vector3 next = Vector3.MoveTowards(rb.position, target, EnemyConfig.DeadLockMoveSpeed * Time.fixedDeltaTime);
+        rb.MovePosition(next);
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
     }
 
     public void TakeDamage(float damageAmount)
@@ -115,20 +153,55 @@ public class DeadLockPairController
 {
     public DeadLockEnemy A { get; }
     public DeadLockEnemy B { get; }
+    public DeadLockEnemy Leader
+    {
+        get
+        {
+            if (A != null && !A.IsDead) return A;
+            if (B != null && !B.IsDead) return B;
+            return A ?? B;
+        }
+    }
     public bool VulnerableFlash { get; private set; }
     public bool BothDead => (A == null || A.IsDead) && (B == null || B.IsDead);
+
     private float firstDeathTime = -1f;
     private bool sameFrameKill;
     private MonoBehaviour coroutineHost;
+    private Vector3 orbitCenter;
+    private float sharedOrbitAngle;
+    private GameObject sourcePrefab;
+
+    private Vector3 pendingRespawnPos;
 
     public DeadLockPairController(DeadLockEnemy a, DeadLockEnemy b)
     {
-        A = a; B = b;
+        A = a;
+        B = b;
         coroutineHost = a;
     }
 
-    private Vector3 pendingRespawnPos;
-    private GameObject pendingPrefab;
+    public void SetSpawnContext(Vector3 center, GameObject prefab)
+    {
+        orbitCenter = center;
+        sourcePrefab = prefab;
+        sharedOrbitAngle = 0f;
+    }
+
+    public void AdvanceOrbit(float deltaTime)
+    {
+        sharedOrbitAngle += deltaTime * EnemyConfig.DeadLockOrbitSpeed;
+    }
+
+    public Vector3 GetOrbitPosition(DeadLockEnemy member)
+    {
+        float phase = member.OrbitPhaseZero ? 0f : Mathf.PI;
+        float angle = sharedOrbitAngle + phase;
+        Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * EnemyConfig.DeadLockOrbitRadius;
+        Vector3 pos = orbitCenter + offset;
+        pos.y = orbitCenter.y;
+        return pos;
+    }
 
     public void OnMemberDied(DeadLockEnemy dead, Vector3 lastPos)
     {
@@ -144,31 +217,38 @@ public class DeadLockPairController
         {
             firstDeathTime = Time.time;
             pendingRespawnPos = lastPos;
-            pendingPrefab = dead.gameObject;
             VulnerableFlash = true;
-            coroutineHost.StartCoroutine(RespawnRoutine(survivor));
+            if (coroutineHost == null || coroutineHost == dead)
+                coroutineHost = survivor;
+            coroutineHost.StartCoroutine(RespawnRoutine(survivor, dead));
         }
     }
 
-    private IEnumerator RespawnRoutine(DeadLockEnemy survivor)
+    private IEnumerator RespawnRoutine(DeadLockEnemy survivor, DeadLockEnemy dead)
     {
         yield return new WaitForSeconds(EnemyConfig.DeadLockRespawnWindow);
         VulnerableFlash = false;
-        if (sameFrameKill || survivor == null || survivor.IsDead) yield break;
+        if (sameFrameKill || survivor == null || survivor.IsDead || sourcePrefab == null)
+            yield break;
 
         Transform parent = survivor.transform.parent;
-        GameObject revived = Object.Instantiate(pendingPrefab, pendingRespawnPos, Quaternion.identity, parent);
+        GameObject revived = Object.Instantiate(sourcePrefab, pendingRespawnPos, Quaternion.identity, parent);
+        revived.SetActive(true);
         DeadLockEnemy newEnemy = revived.GetComponent<DeadLockEnemy>();
-        DeadLockEnemy template = pendingPrefab != null ? pendingPrefab.GetComponent<DeadLockEnemy>() : null;
         if (newEnemy != null)
         {
-            float baseHp = template != null ? template.MaxHealth : 100f;
+            float baseHp = sourcePrefab.GetComponent<DeadLockEnemy>()?.MaxHealth ?? 100f;
+            bool deadPhase = dead.OrbitPhaseZero;
             newEnemy.InitHealth(baseHp * EnemyConfig.DeadLockRespawnHpPercent);
-            newEnemy.Bind(this, survivor);
-            survivor.Bind(this, newEnemy);
+            newEnemy.Bind(this, survivor, deadPhase);
+            survivor.Bind(this, newEnemy, !deadPhase);
+            Room room = null;
             RoomEnemyLink link = survivor.GetComponent<RoomEnemyLink>();
-            if (link != null && link.OwnerRoom != null)
-                link.OwnerRoom.RegisterEnemy(revived);
+            if (link != null)
+                room = link.OwnerRoom;
+            if (room == null && parent != null)
+                room = parent.GetComponentInParent<Room>();
+            room?.RegisterEnemy(revived);
         }
         firstDeathTime = -1f;
     }

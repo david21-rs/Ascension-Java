@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 
 public class Room : MonoBehaviour
@@ -44,6 +43,9 @@ public class Room : MonoBehaviour
     private int tierIndex;
     private int roomInTier;
     private bool isShuttingDown;
+    private int emptyRoomFrames;
+    private float roomSettleUntil;
+    private readonly HashSet<int> registeredThreatInstanceIds = new HashSet<int>();
 
     public bool IsRoomCleared => roomCleared;
     public bool IsCombatRoom => !isQuizRoom;
@@ -51,6 +53,14 @@ public class Room : MonoBehaviour
     public int TierIndex => tierIndex;
     public int RoomInTier => roomInTier;
     public bool IsShuttingDown => isShuttingDown;
+
+    // Used by door teleporters as a hard guard against false room clears.
+    public bool HasActiveThreats()
+    {
+        if (isQuizRoom || isShuttingDown) return false;
+        PruneStaleRegistrations();
+        return ScanForLivingThreats() || registeredThreatInstanceIds.Count > 0;
+    }
 
     public void PrepareForDestroy()
     {
@@ -119,6 +129,7 @@ public class Room : MonoBehaviour
         }
         trackedEnemies.Clear();
         usedSpawnPositions.Clear();
+        registeredThreatInstanceIds.Clear();
 
         ConcurrentModificationEnemy[] cmEnemies = GetComponentsInChildren<ConcurrentModificationEnemy>(true);
         foreach (ConcurrentModificationEnemy cm in cmEnemies)
@@ -141,6 +152,10 @@ public class Room : MonoBehaviour
             return;
 
         roomStarted = true;
+        emptyRoomFrames = 0;
+        registeredThreatInstanceIds.Clear();
+        roomCleared = false;
+        roomSettleUntil = Time.time + 1.25f;
         GameplayStateManager.ForceClearWorldPause();
         UnlockIntroCodexIfNeeded();
         CloseDoors();
@@ -176,6 +191,7 @@ public class Room : MonoBehaviour
     public void MarkClearedForTransition()
     {
         if (roomCleared) return;
+        registeredThreatInstanceIds.Clear();
         roomCleared = true;
         OpenDoors();
     }
@@ -183,6 +199,11 @@ public class Room : MonoBehaviour
     public void RegisterEnemy(GameObject enemy)
     {
         if (enemy == null) return;
+
+        int instanceId = enemy.GetInstanceID();
+        if (registeredThreatInstanceIds.Contains(instanceId))
+            return;
+
         EnemyPhysicsBootstrap.Ensure(enemy);
         trackedEnemies.Add(enemy);
 
@@ -190,13 +211,60 @@ public class Room : MonoBehaviour
         if (!string.IsNullOrEmpty(enemyId))
             RunManager.Instance?.RecordEncounter(enemyId);
 
-        RoomEnemyLink link = enemy.GetComponent<RoomEnemyLink>();
-        if (link == null)
-            link = enemy.AddComponent<RoomEnemyLink>();
-        link.Bind(this);
+        // Instantiate() copies RoomEnemyLink from the source; strip so each spawn is tracked once.
+        RoomEnemyLink[] staleLinks = enemy.GetComponents<RoomEnemyLink>();
+        for (int i = 0; i < staleLinks.Length; i++)
+        {
+            if (staleLinks[i] != null)
+                Object.Destroy(staleLinks[i]);
+        }
+
+        RoomEnemyLink link = enemy.AddComponent<RoomEnemyLink>();
+        link.Bind(this, countsForClearGate: true);
+        registeredThreatInstanceIds.Add(instanceId);
 
         if (!enemy.CompareTag("Enemy"))
             enemy.tag = "Enemy";
+
+        if (roomStarted && !roomCleared)
+            roomSettleUntil = Mathf.Max(roomSettleUntil, Time.time + 0.75f);
+    }
+
+    public Vector3 ClampToPlayableArea(Vector3 worldPosition)
+    {
+        Vector3 local = worldPosition - transform.position;
+        float y = worldPosition.y;
+
+        if (roomLayout != null)
+        {
+            const float margin = 2f;
+            local.x = Mathf.Clamp(local.x, -roomLayout.halfWidth + margin, roomLayout.halfWidth - margin);
+            local.z = Mathf.Clamp(local.z, -roomLayout.halfDepth + margin, roomLayout.halfDepth - margin);
+
+            if (!roomLayout.IsInsidePlayableArea(local))
+            {
+                Vector3 clamped = local;
+                for (int i = 0; i < 8; i++)
+                {
+                    clamped = Vector3.Lerp(clamped, Vector3.zero, 0.2f);
+                    if (roomLayout.IsInsidePlayableArea(clamped))
+                        break;
+                }
+                local = clamped;
+            }
+        }
+        else if (hasConfiguredBounds)
+        {
+            Vector2 flat = new Vector2(local.x, local.z);
+            if (flat.magnitude > playableRadius)
+                flat = flat.normalized * playableRadius;
+            local.x = flat.x;
+            local.z = flat.y;
+        }
+
+        Vector3 result = transform.position + local;
+        result.y = y;
+        return result;
     }
 
     public bool TryGetValidatedSpawnNear(Vector3 desired, float searchRadius, out Vector3 position)
@@ -223,12 +291,19 @@ public class Room : MonoBehaviour
         if (isShuttingDown) return;
 
         if (link != null)
+        {
             trackedEnemies.Remove(link.gameObject);
+            if (link.OwnerRoom == this && link.CountsForClearGate)
+                registeredThreatInstanceIds.Remove(link.gameObject.GetInstanceID());
+        }
 
-        if (!roomStarted || roomCleared || isQuizRoom)
+        if (!roomStarted || roomCleared || isQuizRoom || isActiveAndEnabled)
             return;
 
-        RequestClearCheck();
+        // Fallback for when Update is not running (inactive room)
+        trackedEnemies.RemoveWhere(e => e == null);
+        if (CanClearRoom())
+            OnRoomCleared();
     }
 
     void OnEnable()
@@ -241,16 +316,79 @@ public class Room : MonoBehaviour
 
     void Update()
     {
-        if (isShuttingDown || roomCleared)
+        if (isShuttingDown) return;
+
+        if (isQuizRoom)
+            return;
+
+        if (!roomStarted) return;
+
+        PruneStaleRegistrations();
+        bool threatsPresent = ScanForLivingThreats() || registeredThreatInstanceIds.Count > 0;
+
+        if (threatsPresent)
         {
             if (roomCleared)
-                EnsureDoorsOpen();
+            {
+                roomCleared = false;
+                Debug.LogWarning($"{name}: Exit re-locked — threats still active.");
+            }
+
+            CloseDoors();
+            emptyRoomFrames = 0;
             return;
         }
 
-        if (!roomStarted || isQuizRoom) return;
-        if (!AnyEnemiesAlive())
+        if (roomCleared)
+        {
+            EnsureDoorsOpen();
+            return;
+        }
+
+        CloseDoors();
+
+        if (Time.time < roomSettleUntil) return;
+
+        emptyRoomFrames++;
+        if (emptyRoomFrames >= 10)
             OnRoomCleared();
+    }
+
+    private void PruneStaleRegistrations()
+    {
+        if (registeredThreatInstanceIds.Count == 0) return;
+
+        List<int> stale = null;
+        foreach (int instanceId in registeredThreatInstanceIds)
+        {
+            if (InstanceIdStillInRoom(instanceId)) continue;
+            stale ??= new List<int>();
+            stale.Add(instanceId);
+        }
+
+        if (stale == null) return;
+        for (int i = 0; i < stale.Count; i++)
+            registeredThreatInstanceIds.Remove(stale[i]);
+    }
+
+    private bool InstanceIdStillInRoom(int instanceId)
+    {
+        foreach (Transform child in GetComponentsInChildren<Transform>(true))
+        {
+            if (child != null && child.gameObject.GetInstanceID() == instanceId)
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool CanClearRoom()
+    {
+        PruneStaleRegistrations();
+        if (registeredThreatInstanceIds.Count > 0)
+            return false;
+
+        return !ScanForLivingThreats();
     }
 
     private void HandleEnemyKilled(GameObject enemy)
@@ -259,25 +397,9 @@ public class Room : MonoBehaviour
         if (enemy == null || !BelongsToRoom(enemy)) return;
 
         trackedEnemies.Remove(enemy);
-        if (!AnyEnemiesAlive())
-            OnRoomCleared();
-        else
-            RequestClearCheck();
-    }
-
-    private void RequestClearCheck()
-    {
-        if (isShuttingDown) return;
-
-        if (!isActiveAndEnabled)
-        {
-            trackedEnemies.RemoveWhere(e => e == null);
-            if (!roomCleared && roomStarted && !isQuizRoom && !AnyEnemiesAlive())
-                OnRoomCleared();
-            return;
-        }
-
-        StartCoroutine(CheckClearNextFrame());
+        // Clearing is handled exclusively by the Update polling loop.
+        // Calling OnRoomCleared here directly is unsafe because Start() may not have
+        // run yet on enemies spawned in response to this kill (splits, respawns).
     }
 
     private bool BelongsToRoom(GameObject enemy)
@@ -289,46 +411,44 @@ public class Room : MonoBehaviour
         return link != null && link.OwnerRoom == this;
     }
 
-    private IEnumerator CheckClearNextFrame()
+    private bool ScanForLivingThreats()
     {
-        yield return null;
         trackedEnemies.RemoveWhere(e => e == null);
-        if (!roomCleared && roomStarted && !isQuizRoom && !AnyEnemiesAlive())
-            OnRoomCleared();
-    }
-
-    private bool AnyEnemiesAlive()
-    {
-        trackedEnemies.RemoveWhere(e => e == null || !e.activeInHierarchy || !EnemyRegistry.IsEnemyAlive(e));
 
         foreach (GameObject enemy in trackedEnemies)
         {
-            if (EnemyRegistry.IsEnemyAlive(enemy))
+            if (EnemyRegistry.CountsAsLivingRoomThreat(enemy))
                 return true;
         }
 
-        RoomEnemyLink[] links = Object.FindObjectsByType<RoomEnemyLink>(FindObjectsSortMode.None);
-        foreach (RoomEnemyLink link in links)
+        MonoBehaviour[] behaviours = GetComponentsInChildren<MonoBehaviour>(true);
+        for (int i = 0; i < behaviours.Length; i++)
         {
-            if (link == null || link.OwnerRoom != this) continue;
-            if (!link.gameObject.activeInHierarchy) continue;
-            if (EnemyRegistry.IsEnemyAlive(link.gameObject))
+            MonoBehaviour behaviour = behaviours[i];
+            if (behaviour == null) continue;
+            GameObject go = behaviour.gameObject;
+            if (!go.activeInHierarchy) continue;
+            if (EnemyRegistry.CountsAsLivingRoomThreat(go))
                 return true;
         }
 
         CMClone[] clones = Object.FindObjectsByType<CMClone>(FindObjectsSortMode.None);
-        foreach (CMClone clone in clones)
+        for (int i = 0; i < clones.Length; i++)
         {
+            CMClone clone = clones[i];
             if (clone == null || !clone.gameObject.activeInHierarchy) continue;
             if (clone.ParentEnemy == null || clone.ParentEnemy.IsDead) continue;
+
+            RoomEnemyLink link = clone.GetComponent<RoomEnemyLink>();
+            if (link != null && link.OwnerRoom == this)
+                return true;
+
             if (clone.ParentEnemy.transform.IsChildOf(transform))
                 return true;
         }
 
         return false;
     }
-
-    private static bool HasLivingEnemyComponent(GameObject obj) => EnemyRegistry.IsEnemyAlive(obj);
 
     private void EnsureReachableCells()
     {
@@ -354,6 +474,7 @@ public class Room : MonoBehaviour
             Mathf.Max(minEnemies, maxEnemies) + 1);
         usedSpawnPositions.Clear();
         trackedEnemies.Clear();
+        registeredThreatInstanceIds.Clear();
 
         for (int i = 0; i < enemyCount; i++)
         {
@@ -368,9 +489,7 @@ public class Room : MonoBehaviour
             {
                 if (!TryGetSpawnPosition(out Vector3 pairCenter))
                     continue;
-                DeadLockPairController pair = DeadLockEnemy.SpawnPair(pairCenter, transform, enemyPrefab);
-                if (pair.A != null) RegisterEnemy(pair.A.gameObject);
-                if (pair.B != null) RegisterEnemy(pair.B.gameObject);
+                DeadLockEnemy.SpawnPair(pairCenter, transform, enemyPrefab, this);
                 usedSpawnPositions.Add(pairCenter);
                 continue;
             }
@@ -382,8 +501,9 @@ public class Room : MonoBehaviour
             }
 
             GameObject enemy = Instantiate(enemyPrefab, spawnPos, Quaternion.identity, transform);
-            enemy.SetActive(true);
             enemy.transform.localScale = Vector3.one;
+            RegisterEnemy(enemy);
+            enemy.SetActive(true);
 
             if (isBossRoom && spawnBossElite && i == 0)
             {
@@ -391,7 +511,6 @@ public class Room : MonoBehaviour
                 elite.Apply();
             }
 
-            RegisterEnemy(enemy);
             usedSpawnPositions.Add(spawnPos);
         }
 
@@ -399,6 +518,7 @@ public class Room : MonoBehaviour
         {
             Debug.LogWarning($"{name}: No enemies spawned. Auto-clearing.");
             OnRoomCleared();
+            return;
         }
     }
 
@@ -468,7 +588,11 @@ public class Room : MonoBehaviour
     private void OnRoomCleared()
     {
         if (roomCleared || isShuttingDown) return;
+        if (!CanClearRoom())
+            return;
+
         roomCleared = true;
+        emptyRoomFrames = 0;
         OpenDoors();
         AudioManager.Instance?.PlayRoomClear();
         RunManager.Instance?.NotifyRoomCleared(this);
@@ -477,6 +601,7 @@ public class Room : MonoBehaviour
 
     private void EnsureDoorsOpen()
     {
+        if (HasActiveThreats()) return;
         if (doors == null) return;
         foreach (GameObject door in doors)
         {
@@ -508,6 +633,7 @@ public class Room : MonoBehaviour
 
     private static void SetDoorClosed(GameObject door)
     {
+        if (door == null) return;
         door.SetActive(true);
         Collider col = door.GetComponent<Collider>();
         if (col != null)

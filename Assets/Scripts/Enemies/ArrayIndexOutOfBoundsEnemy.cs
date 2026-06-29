@@ -46,6 +46,8 @@ public class ArrayIndexOutOfBoundsEnemy : MonoBehaviour, IDamageable, IHealthRea
     {
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        for (int i = 0; i < segmentHp.Length; i++)
+            segmentHp[i] = segmentHealth;
     }
 
     void Start()

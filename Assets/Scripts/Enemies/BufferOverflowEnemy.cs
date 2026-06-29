@@ -25,6 +25,7 @@ public class BufferOverflowEnemy : MonoBehaviour, IDamageable, IHealthReadable
 
     void Awake()
     {
+        currentHealth = maxHealth;
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
     }
@@ -90,12 +91,11 @@ public class BufferOverflowEnemy : MonoBehaviour, IDamageable, IHealthReadable
 
     private void PlaceTileAt(Vector3 worldPos)
     {
-        GameObject tile = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        GameObject tile = GameObject.CreatePrimitive(PrimitiveType.Cube);
         tile.transform.position = new Vector3(worldPos.x, 0.12f, worldPos.z);
-        tile.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-        tile.transform.localScale = Vector3.one * 1.2f;
+        tile.transform.localScale = new Vector3(1.2f, 0.05f, 1.2f);
         tile.GetComponent<Renderer>().material.color = new Color(0.7f, 0.1f, 0.35f, 0.85f);
-        Collider col = tile.GetComponent<Collider>();
+        BoxCollider col = tile.GetComponent<BoxCollider>();
         col.isTrigger = true;
 
         var ct = tile.AddComponent<CorruptionTile>();

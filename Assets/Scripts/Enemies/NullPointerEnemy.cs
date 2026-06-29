@@ -37,11 +37,13 @@ public class NullPointerEnemy : MonoBehaviour, IDamageable, IHealthReadable
 
     void Awake()
     {
+        currentHealth = maxHealth;
+
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.linearDamping = 1f;
 
-        Renderer rend = GetComponent<Renderer>();
+        Renderer rend = GetComponentInChildren<Renderer>();
         if (rend != null)
         {
             enemyMaterial = rend.material;

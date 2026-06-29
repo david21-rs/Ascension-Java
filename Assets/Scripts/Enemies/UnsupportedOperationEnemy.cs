@@ -27,6 +27,7 @@ public class UnsupportedOperationEnemy : MonoBehaviour, IDamageable, IHealthRead
 
     void Awake()
     {
+        currentHealth = maxHealth;
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
     }

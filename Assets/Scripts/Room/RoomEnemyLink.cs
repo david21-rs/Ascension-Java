@@ -7,10 +7,12 @@ using UnityEngine;
 public class RoomEnemyLink : MonoBehaviour
 {
     public Room OwnerRoom { get; private set; }
+    public bool CountsForClearGate { get; private set; }
 
-    public void Bind(Room room)
+    public void Bind(Room room, bool countsForClearGate = false)
     {
         OwnerRoom = room;
+        CountsForClearGate = countsForClearGate;
     }
 
     void OnDestroy()

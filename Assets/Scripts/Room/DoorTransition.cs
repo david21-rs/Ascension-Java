@@ -45,7 +45,7 @@ public class DoorTransition : MonoBehaviour
         if (!GameplayStateManager.CanSimulate())
             return;
 
-        if (!currentRoom.IsRoomCleared)
+        if (!currentRoom.IsRoomCleared || currentRoom.HasActiveThreats())
             return;
 
         if (Time.time - lastTransitionTime < TransitionCooldown)

@@ -76,12 +76,12 @@ public class ProceduralDungeonGenerator : MonoBehaviour
         encounterRandom = new System.Random(CurrentSeed);
         Random.InitState(CurrentSeed);
 
-        // Always load the complete 12-enemy roster from the factory so all 3 acts
-        // are generated. A partially-filled inspector field would otherwise compute
-        // totalTiers = 1 and build only Act 1 with no exit from the boss room.
-        var factoryPrefabs = EnemyPrefabFactory.GetAllEnemyPrefabs();
+        // Build the full 12-enemy roster from the factory, but keep any authored
+        // prefabs assigned in the inspector so enemies keep their designed visuals.
+        GameObject[] assignedPrefabs = enemyPrefabs;
+        GameObject[] factoryPrefabs = EnemyPrefabFactory.GetAllEnemyPrefabs();
         if (factoryPrefabs != null && factoryPrefabs.Length > 0)
-            enemyPrefabs = factoryPrefabs;
+            enemyPrefabs = EnemyPrefabFactory.MergeAssignedPrefabs(assignedPrefabs, factoryPrefabs);
 
         if (enemyPrefabs == null || enemyPrefabs.Length == 0)
         {

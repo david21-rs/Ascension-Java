@@ -58,8 +58,8 @@ public class ConcurrentModificationEnemy : MonoBehaviour, IDamageable, IHealthRe
 
     void Awake() 
     {
+        currentHealth = maxHealth;
         rb = GetComponent<Rigidbody>();
-        
         rb.mass = 100f; 
         rb.linearDamping = 5f; 
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
@@ -168,13 +168,20 @@ public class ConcurrentModificationEnemy : MonoBehaviour, IDamageable, IHealthRe
             else if (!SpawnValidator.IsWalkableWorld(desired))
                 continue;
 
-            GameObject cloneObj = Instantiate(gameObject, spawnPos, transform.rotation);
+            GameObject cloneObj = Instantiate(gameObject, spawnPos, transform.rotation, ownerRoom != null ? ownerRoom.transform : transform.parent);
 
             ConcurrentModificationEnemy extraScript = cloneObj.GetComponent<ConcurrentModificationEnemy>();
             if (extraScript != null) Destroy(extraScript);
 
             cloneObj.tag = "Enemy";
             cloneObj.layer = gameObject.layer;
+
+            foreach (RoomEnemyLink stale in cloneObj.GetComponents<RoomEnemyLink>())
+                Destroy(stale);
+
+            RoomEnemyLink cloneLink = cloneObj.AddComponent<RoomEnemyLink>();
+            if (ownerRoom != null)
+                cloneLink.Bind(ownerRoom, countsForClearGate: false);
 
             CMClone clone = cloneObj.AddComponent<CMClone>();
             clone.Init(this, moveSpeed, rotationSpeed, invulnerableColor, windUpTime, lungeTime, lungeDistance, recoverTime);

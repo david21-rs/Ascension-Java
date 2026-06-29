@@ -59,6 +59,7 @@ public class StackOverflowEnemy : MonoBehaviour, IHealthReadable
     void Awake()
     {
         EnsureFramePrefab();
+        currentBaseHealth = baseHealth;
 
         Collider rootCollider = GetComponent<Collider>();
         if (rootCollider != null)

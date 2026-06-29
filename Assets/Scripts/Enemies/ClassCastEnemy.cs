@@ -30,6 +30,7 @@ public class ClassCastEnemy : MonoBehaviour, IDamageable, IHealthReadable
 
     void Awake()
     {
+        currentHealth = maxHealth;
         rb = GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
         bodyRenderer = GetComponentInChildren<Renderer>();

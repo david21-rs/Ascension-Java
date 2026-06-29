@@ -55,7 +55,11 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
 
     void Awake()
     {
+        currentHealth = maxHealth;
+        baseMaxHealth = maxHealth;
         rb = GetComponent<Rigidbody>();
+        if (enemyRenderer == null)
+            enemyRenderer = GetComponentInChildren<Renderer>();
     }
 
     void Start()

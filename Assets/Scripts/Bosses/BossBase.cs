@@ -24,6 +24,7 @@ public abstract class BossBase : MonoBehaviour, IDamageable, IHealthReadable
 
     protected virtual void Awake()
     {
+        currentHealth = maxHealth;
         rb = GetComponent<Rigidbody>();
         if (rb != null)
             rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;

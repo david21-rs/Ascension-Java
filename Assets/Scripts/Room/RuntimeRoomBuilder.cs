@@ -61,21 +61,31 @@ public static class RuntimeRoomBuilder
         Transform exitTeleporter = null;
         float northEdgeZ = worldPosition.z + layout.halfDepth;
 
+        Room room = rootObject.AddComponent<Room>();
+
         if (hasNorthExit)
         {
-            Vector3 blockerLocal = new Vector3(0f, 2.5f, layout.halfDepth - 0.55f);
+            Vector3 blockerLocal = new Vector3(0f, 2.75f, layout.halfDepth - 0.55f);
             northBlocker = CreateDoorBlocker(rootObject.transform, "North_Door_Blocker", blockerLocal, roomWallMaterial);
             northBlocker.SetActive(true);
             BuildCorridor(rootObject.transform, layout, roomWallMaterial);
+            GameObject corridorBlocker = CreateDoorBlocker(
+                rootObject.transform,
+                "Corridor_Blocker",
+                new Vector3(0f, 2.75f, layout.halfDepth + CorridorLength * 0.35f),
+                roomWallMaterial);
+            corridorBlocker.SetActive(true);
             exitTeleporter = CreateExitTeleporter(
                 rootObject.transform,
                 new Vector3(0f, 2f, layout.halfDepth + CorridorLength * 0.5f),
                 new Vector3(DoorWidth + 3f, 8f, CorridorLength + 4f));
+            room.ConfigureDoors(new[] { northBlocker, corridorBlocker });
+        }
+        else
+        {
+            room.ConfigureDoors(System.Array.Empty<GameObject>());
         }
 
-        Room room = rootObject.AddComponent<Room>();
-        GameObject[] doors = northBlocker != null ? new[] { northBlocker } : System.Array.Empty<GameObject>();
-        room.ConfigureDoors(doors);
         room.ConfigureLayout(layout);
 
         CreateEntryTrigger(rootObject.transform, room, layout, hasSouthEntry);
@@ -129,20 +139,31 @@ public static class RuntimeRoomBuilder
         Transform exitTeleporter = null;
         float northEdgeZ = worldPosition.z + layout.halfDepth;
 
+        Room room = rootObject.AddComponent<Room>();
+
         if (hasNorthExit)
         {
-            Vector3 blockerLocal = new Vector3(0f, 2.5f, layout.halfDepth - 0.55f);
+            Vector3 blockerLocal = new Vector3(0f, 2.75f, layout.halfDepth - 0.55f);
             northBlocker = CreateDoorBlocker(rootObject.transform, "North_Door_Blocker", blockerLocal, roomWallMaterial);
             northBlocker.SetActive(true);
             BuildCorridor(rootObject.transform, layout, roomWallMaterial);
+            GameObject corridorBlocker = CreateDoorBlocker(
+                rootObject.transform,
+                "Corridor_Blocker",
+                new Vector3(0f, 2.75f, layout.halfDepth + CorridorLength * 0.35f),
+                roomWallMaterial);
+            corridorBlocker.SetActive(true);
             exitTeleporter = CreateExitTeleporter(
                 rootObject.transform,
                 new Vector3(0f, 2f, layout.halfDepth + CorridorLength * 0.5f),
                 new Vector3(DoorWidth + 3f, 8f, CorridorLength + 4f));
+            room.ConfigureDoors(new[] { northBlocker, corridorBlocker });
+        }
+        else
+        {
+            room.ConfigureDoors(System.Array.Empty<GameObject>());
         }
 
-        Room room = rootObject.AddComponent<Room>();
-        room.ConfigureDoors(northBlocker != null ? new[] { northBlocker } : System.Array.Empty<GameObject>());
         room.ConfigureLayout(layout);
         room.ConfigureAsQuizRoom();
 
@@ -513,7 +534,7 @@ public static class RuntimeRoomBuilder
         blocker.name = name;
         blocker.transform.SetParent(parent, false);
         blocker.transform.localPosition = localPosition;
-        blocker.transform.localScale = new Vector3(DoorWidth, 4f, 1f);
+        blocker.transform.localScale = new Vector3(DoorWidth + 0.75f, 5.5f, 2f);
         ApplyMaterial(blocker, material);
         blocker.SetActive(false);
         return blocker;
