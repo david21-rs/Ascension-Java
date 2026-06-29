@@ -1,3 +1,4 @@
+// Segmented snake enemy that charges along bad array indices.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;

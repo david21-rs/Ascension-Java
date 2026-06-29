@@ -1,3 +1,4 @@
+// Static catalog of all Java minigame challenges by difficulty.
 using System.Collections.Generic;
 
 public static class JavaMinigameLibrary

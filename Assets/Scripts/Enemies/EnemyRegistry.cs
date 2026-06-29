@@ -1,6 +1,6 @@
+// Central registry for enemy journal IDs and living-enemy checks.
 using UnityEngine;
 
-// Central registry for enemy journal IDs and living-enemy checks.
 public static class EnemyRegistry
 {
     public static string GetJournalId(GameObject enemy)
@@ -78,7 +78,7 @@ public static class EnemyRegistry
         return true;
     }
 
-    // Room-clear checks use this so clones, splits, and linked spawns still block the exit.
+    // Counts clones and split spawns so the exit stays locked until everything is dead.
     public static bool CountsAsLivingRoomThreat(GameObject obj)
     {
         if (obj == null || !obj.activeInHierarchy)
@@ -159,7 +159,7 @@ public static class EnemyRegistry
     }
 }
 
-// Marks the real copy among illusion enemies. Only real copies unlock the journal.
+// Tags the real enemy among illusions so only it unlocks the journal.
 public class RealEnemyMarker : MonoBehaviour
 {
     public bool IsReal = true;

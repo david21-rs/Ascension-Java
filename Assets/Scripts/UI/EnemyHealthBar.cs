@@ -1,3 +1,4 @@
+// World-space health bar attached above individual enemies.
 using UnityEngine;
 using UnityEngine.UI;
 

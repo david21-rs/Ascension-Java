@@ -1,3 +1,4 @@
+// HUD readout for run score, kills, and current floor.
 using UnityEngine;
 using UnityEngine.UI;
 

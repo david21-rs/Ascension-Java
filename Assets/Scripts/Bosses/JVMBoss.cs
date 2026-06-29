@@ -1,5 +1,4 @@
-using UnityEngine;
-using System.Collections;
+// Late-game boss that cycles adaptive attack strategies based on player behavior.
 
 public class JVMBoss : BossBase
 {
@@ -238,7 +237,6 @@ public class JVMBoss : BossBase
                 if (c == wc)
                 {
                     yield return new WaitForSeconds(EnemyConfig.JVMWeakPointWindow);
-                    // Close-range hit check during the vulnerability window.
                     if (player != null && Vector3.Distance(transform.position, player.position) < 4f)
                         hits++;
                 }

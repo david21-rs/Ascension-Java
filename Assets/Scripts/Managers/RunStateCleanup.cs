@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Clears transient run UI/state on death, win, or hub return while keeping meta progress.
+using UnityEngine;
+
 public static class RunStateCleanup
 {
     public static void ClearCombatUI()

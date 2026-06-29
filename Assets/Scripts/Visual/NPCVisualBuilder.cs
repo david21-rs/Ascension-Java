@@ -1,3 +1,4 @@
+// Builds primitive mesh rigs for Gosling, Bloch, and Liskov NPCs.
 using UnityEngine;
 
 public static class NPCVisualBuilder

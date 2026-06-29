@@ -1,3 +1,4 @@
+// Pause menu with resume, settings, and return-to-hub options.
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;

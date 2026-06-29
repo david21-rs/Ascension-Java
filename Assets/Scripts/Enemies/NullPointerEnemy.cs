@@ -1,3 +1,4 @@
+// Fragile ghost enemy that splits on death and stuns when touched.
 using UnityEngine;
 using System.Collections;
 

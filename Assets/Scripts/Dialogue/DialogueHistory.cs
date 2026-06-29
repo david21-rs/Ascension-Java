@@ -1,3 +1,4 @@
+// Stores played dialogue IDs and copies for the journal replay log.
 using System.Collections.Generic;
 
 public static class DialogueHistory

@@ -1,3 +1,4 @@
+// Generic E-to-talk interaction pulling lines from NpcDialoguePools.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

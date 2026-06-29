@@ -1,3 +1,4 @@
+// Spawns enemies, tracks clears, and opens doors when the room is empty.
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -211,7 +212,6 @@ public class Room : MonoBehaviour
         if (!string.IsNullOrEmpty(enemyId))
             RunManager.Instance?.RecordEncounter(enemyId);
 
-        // Instantiate() copies RoomEnemyLink from the source; strip so each spawn is tracked once.
         RoomEnemyLink[] staleLinks = enemy.GetComponents<RoomEnemyLink>();
         for (int i = 0; i < staleLinks.Length; i++)
         {
@@ -300,7 +300,6 @@ public class Room : MonoBehaviour
         if (!roomStarted || roomCleared || isQuizRoom || isActiveAndEnabled)
             return;
 
-        // Fallback for when Update is not running (inactive room)
         trackedEnemies.RemoveWhere(e => e == null);
         if (CanClearRoom())
             OnRoomCleared();
@@ -397,9 +396,7 @@ public class Room : MonoBehaviour
         if (enemy == null || !BelongsToRoom(enemy)) return;
 
         trackedEnemies.Remove(enemy);
-        // Clearing is handled exclusively by the Update polling loop.
-        // Calling OnRoomCleared here directly is unsafe because Start() may not have
-        // run yet on enemies spawned in response to this kill (splits, respawns).
+        // Room clear runs from Update only; calling it here races split spawns.
     }
 
     private bool BelongsToRoom(GameObject enemy)

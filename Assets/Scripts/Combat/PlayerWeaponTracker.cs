@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Tracks the player's most recently used weapon for ClassCast and JVM mimicry.
+using UnityEngine;
+
 public static class PlayerWeaponTracker
 {
     public static string LastUsedWeaponId { get; private set; } = "scythe";

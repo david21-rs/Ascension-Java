@@ -1,3 +1,4 @@
+// Grid-based checks that spawn points and layouts stay reachable.
 using System.Collections.Generic;
 using UnityEngine;
 

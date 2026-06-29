@@ -1,3 +1,4 @@
+// Saves codex unlocks, upgrades, and run stats to PlayerPrefs.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

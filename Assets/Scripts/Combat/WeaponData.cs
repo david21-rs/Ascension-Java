@@ -1,3 +1,4 @@
+// ScriptableObject stats for a weapon's damage, combo, and cast.
 using UnityEngine;
 
 public class WeaponData : ScriptableObject

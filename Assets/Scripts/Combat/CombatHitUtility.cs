@@ -1,7 +1,8 @@
+
+// Shared helpers for finding enemy colliders during attacks.
 using System.Collections.Generic;
 using UnityEngine;
 
-// Shared helpers for finding enemy colliders during attacks.
 public static class CombatHitUtility
 {
     private static int EnemyLayer => LayerMask.NameToLayer("Enemy");

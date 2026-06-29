@@ -1,3 +1,4 @@
+// World trigger that adds an item to the player's inventory.
 using UnityEngine;
 
 public class ItemPickup : MonoBehaviour

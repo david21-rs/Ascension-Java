@@ -1,13 +1,10 @@
+// Geometry that fades when it blocks the camera or sits too close to the player.
 using System.Collections.Generic;
 using UnityEngine;
 
-// Marks geometry that should fade when blocking the camera's view of the player,
-// or when the player is physically nearby (proximity fade).
 [DisallowMultipleComponent]
 public class OcclusionFadeTarget : MonoBehaviour
 {
-    // Static registry so CameraWallOcclusion can iterate all active targets
-    // cheaply without FindObjectsByType every frame.
     private static readonly HashSet<OcclusionFadeTarget> all = new HashSet<OcclusionFadeTarget>();
     public static IEnumerable<OcclusionFadeTarget> All => all;
 

@@ -1,3 +1,4 @@
+// Paired enemies that orbit each other until both are defeated.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;

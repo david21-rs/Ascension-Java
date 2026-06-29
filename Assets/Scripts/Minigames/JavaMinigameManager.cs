@@ -1,3 +1,4 @@
+// Opens the hub terminal UI and runs selected minigames.
 using System.Collections;
 using UnityEngine;
 

@@ -1,3 +1,4 @@
+// Scroll-wheel zoom on the follow camera within min and max bounds.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

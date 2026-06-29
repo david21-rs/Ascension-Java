@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Handles dash iframes, brief pass-through after hits, and unstuck recovery from walls.
+using UnityEngine;
+
 public class PlayerPhysicsController : MonoBehaviour
 {
     private const float PostHitGhostTime = 0.35f;

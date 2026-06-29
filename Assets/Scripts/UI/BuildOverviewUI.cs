@@ -1,3 +1,4 @@
+// Tab menu showing the player's current items and equipped weapon.
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;

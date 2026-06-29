@@ -1,3 +1,4 @@
+// Fires scripted dialogue on room clears and story beats.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -115,17 +116,14 @@ public class DialogueTriggerManager : MonoBehaviour
 
     private static string GetKillTrigger(GameObject enemy)
     {
-        // Act 1
         if (enemy.GetComponent<NullPointerEnemy>() != null) return "kill_nullpointer";
         if (enemy.GetComponent<StackOverflowEnemy>() != null) return "kill_stackoverflow";
         if (enemy.GetComponent<OutOfMemoryEnemy>() != null) return "kill_outofmemory";
         if (enemy.GetComponent<ConcurrentModificationEnemy>() != null) return "kill_concurrentmod";
-        // Act 2
         if (enemy.GetComponent<ClassCastEnemy>() != null) return "kill_classcast";
         if (enemy.GetComponent<ArrayIndexOutOfBoundsEnemy>() != null) return "kill_arrayindex";
         if (enemy.GetComponent<IllegalStateEnemy>() != null) return "kill_illegalstate";
         if (enemy.GetComponent<DeadLockEnemy>() != null) return "kill_deadlock";
-        // Act 3
         if (enemy.GetComponent<RaceConditionEnemy>() != null) return "kill_racecondition";
         if (enemy.GetComponent<BufferOverflowEnemy>() != null) return "kill_bufferoverflow";
         if (enemy.GetComponent<UnsupportedOperationEnemy>() != null) return "kill_unsupportedoperation";

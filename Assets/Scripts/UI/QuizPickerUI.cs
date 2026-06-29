@@ -1,3 +1,4 @@
+// Journal UI for choosing which discovered quiz to replay.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

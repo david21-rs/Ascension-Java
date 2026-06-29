@@ -1,3 +1,4 @@
+// Player weapon switching, combos, and right-click cast abilities.
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;

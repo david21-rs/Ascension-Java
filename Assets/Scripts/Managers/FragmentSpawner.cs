@@ -1,3 +1,4 @@
+// Drops code fragment pickups when enemies die.
 using UnityEngine;
 
 public class FragmentSpawner : MonoBehaviour

@@ -1,3 +1,4 @@
+// Hub forge menu for spending fragments on permanent stat upgrades.
 using UnityEngine;
 using UnityEngine.UI;
 

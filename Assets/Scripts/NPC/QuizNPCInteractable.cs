@@ -1,3 +1,4 @@
+// Dungeon NPC that starts a linked quiz when the player is in range.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

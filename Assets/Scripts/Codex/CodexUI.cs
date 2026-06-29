@@ -1,3 +1,4 @@
+// In-game codex panel toggled with C to browse unlocked lore.
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;

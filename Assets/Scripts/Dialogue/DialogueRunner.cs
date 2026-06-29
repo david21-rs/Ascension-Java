@@ -1,3 +1,4 @@
+// Loads and plays dialogue sequences, blocking input while active.
 using System;
 using System.Collections;
 using UnityEngine;

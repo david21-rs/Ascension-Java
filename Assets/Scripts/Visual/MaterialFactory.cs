@@ -1,3 +1,4 @@
+// Creates tinted floor, wall, and character materials at runtime.
 using UnityEngine;
 
 public static class MaterialFactory

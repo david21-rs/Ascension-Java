@@ -1,10 +1,7 @@
+// Tracks when gameplay is paused (menus, dialogue, codex, intro) and gates player input.
 using System;
 using UnityEngine;
 
-/// <summary>
-/// Single source of truth for when the run is allowed to simulate (Hades-style).
-/// Dialogue, game over, codex, and the opening intro all freeze gameplay.
-/// </summary>
 [DefaultExecutionOrder(-300)]
 public class GameplayStateManager : MonoBehaviour
 {
@@ -46,7 +43,6 @@ public class GameplayStateManager : MonoBehaviour
     void Start()
     {
         CachePlayer();
-        // Run hasn't started until intro dialogue finishes (Hades: talk first, then move).
         HasRunBegun = false;
         RefreshPauseState();
     }
@@ -182,7 +178,7 @@ public class GameplayStateManager : MonoBehaviour
         return Instance != null && Instance.CanWorldSimulate;
     }
 
-    // Bosses continue during Stop the World; worldPaused freezes player/enemies but not bosses.
+    // Bosses still tick during Stop the World while regular enemies freeze.
     public static bool CanBossSimulate()
     {
         if (Instance == null) return false;

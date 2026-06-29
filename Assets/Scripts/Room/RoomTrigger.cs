@@ -1,3 +1,4 @@
+// Starts a room encounter when the player enters its trigger volume.
 using System.Collections;
 using UnityEngine;
 

@@ -1,3 +1,4 @@
+// Panel UI for picking and answering Java coding challenges.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

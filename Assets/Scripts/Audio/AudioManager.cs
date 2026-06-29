@@ -1,3 +1,4 @@
+// Central audio service for music tracks and combat or UI sound effects.
 using UnityEngine;
 
 public enum MusicTrack

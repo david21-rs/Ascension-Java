@@ -1,3 +1,4 @@
+// Pickup currency shard that magnets toward the player.
 using UnityEngine;
 
 public class CodeFragment : MonoBehaviour

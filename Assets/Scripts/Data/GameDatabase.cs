@@ -1,3 +1,4 @@
+// ScriptableObject index of all game content assets.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "GameDatabase", menuName = "Syntax Realm/Game Database")]

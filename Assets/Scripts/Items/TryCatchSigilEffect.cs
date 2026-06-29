@@ -1,3 +1,4 @@
+// Once per room, prevents a fatal hit and leaves the player at 1 HP.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "TryCatchSigilEffect", menuName = "Syntax Realm/Effects/Try-Catch Sigil")]

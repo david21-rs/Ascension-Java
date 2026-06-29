@@ -1,9 +1,8 @@
+// Applies quiz score rewards as stacked damage and speed buffs for the run.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Quiz reward stacking: multipliers compound as base * (1 + sum of boost percents).
-// RunBuffTracker stores cumulative percent bonuses; DamageMultiplier = 1 + totalDamagePercent.
 public static class QuizRewardSystem
 {
     private static int damageSmallStacks;

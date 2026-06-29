@@ -1,3 +1,4 @@
+// Cycles through valid, transition, and invalid states with different behavior.
 using UnityEngine;
 using System.Collections;
 

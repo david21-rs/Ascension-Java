@@ -1,3 +1,4 @@
+// WASD movement, sprint, dash, stun, and aim rotation for the player.
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
@@ -29,7 +30,6 @@ public class PlayerMovement : MonoBehaviour, IStunnable
     private float dashTimeRemaining;
     private float dashCooldownRemaining;
 
-    // Stun state
     private float stunTimeRemaining;
     private bool inputLocked;
     private Renderer stunRenderer;
@@ -37,7 +37,7 @@ public class PlayerMovement : MonoBehaviour, IStunnable
 
     public bool IsStunned => stunTimeRemaining > 0f || isStunnedLegacy;
     private bool isStunnedLegacy;
-    private float externalSpeedMultiplier = 1f; // coroutine flag kept for anim hook
+    private float externalSpeedMultiplier = 1f;
 
     private PlayerInputProvider inputProvider;
     private InputAction moveAction;
@@ -108,7 +108,6 @@ public class PlayerMovement : MonoBehaviour, IStunnable
 
     private void OnDashPerformed(InputAction.CallbackContext context)
     {
-        // Block dash if stunned
         if (IsStunned || inputLocked) return;
 
         if (!isDashing && dashCooldownRemaining <= 0)
@@ -119,7 +118,6 @@ public class PlayerMovement : MonoBehaviour, IStunnable
 
     void Update()
     {
-        // Cooldowns still tick down while stunned
         if (dashCooldownRemaining > 0) dashCooldownRemaining -= Time.deltaTime;
         
         if (isDashing)
@@ -128,7 +126,6 @@ public class PlayerMovement : MonoBehaviour, IStunnable
             if (dashTimeRemaining <= 0) isDashing = false;
         }
 
-        // Block aim and movement while dialogue, codex, game over, intro, or stun.
         if (IsStunned || inputLocked || !GameplayStateManager.CanControlPlayer())
         {
             moveDirection = Vector3.zero;
@@ -222,7 +219,6 @@ public class PlayerMovement : MonoBehaviour, IStunnable
 
     }
 
-    // Stun handling
     public void ApplyStun(float duration)
     {
         if (IsDashing()) return;

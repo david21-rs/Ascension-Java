@@ -1,3 +1,4 @@
+// Gentle bob animation for hub NPC model roots.
 using UnityEngine;
 
 public class NpcIdleAnim : MonoBehaviour

@@ -1,3 +1,4 @@
+// Applies fog, lighting, and hides legacy scene geometry once.
 using UnityEngine;
 
 public static class EnvironmentController

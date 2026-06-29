@@ -1,3 +1,4 @@
+// Wraps generated PlayerInputActions and enables the action map.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

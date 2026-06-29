@@ -1,8 +1,7 @@
-using UnityEngine;
+// Stacks temporary damage, speed, and cooldown buffs during a run.
 
 public static class RunBuffTracker
 {
-    // Formula: finalDamage = baseDamage * DamageMultiplier; boosts add to multiplier (e.g. +0.1 = 10%).
     public static float DamageMultiplier { get; private set; } = 1f;
     public static float SpeedMultiplier { get; private set; } = 1f;
     public static float CooldownMultiplier { get; private set; } = 1f;

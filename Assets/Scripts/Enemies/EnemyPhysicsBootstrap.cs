@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Ensures every spawned enemy has ground snap and unstuck helpers attached.
+using UnityEngine;
+
 public static class EnemyPhysicsBootstrap
 {
     public static void Ensure(GameObject enemy)

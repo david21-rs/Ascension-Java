@@ -1,3 +1,4 @@
+// Builds and manages the hub scene, spawn point, and dungeon gate.
 using UnityEngine;
 using System.Collections;
 
@@ -82,7 +83,6 @@ public class HubManager : MonoBehaviour
             if (rb != null) rb.linearVelocity = Vector3.zero;
             player.GetComponent<PlayerWallet>()?.ResetWallet();
             player.GetComponent<PlayerHudUI>()?.SnapToCurrentHealth();
-            // Clear any death-pose lock so the character stands upright in the hub.
             player.GetComponent<PlayerProceduralAnim>()?.ResetFromDeath();
         }
 

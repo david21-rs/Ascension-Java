@@ -1,11 +1,10 @@
+
+// Loads journal, quiz, dialogue, and reward data from JSON in StreamingAssets.
 using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Loads journal, quiz, dialogue, and reward data from JSON in StreamingAssets.
-// Conflict note: existing project uses GameContentFactory for runtime SO creation;
-// JSON files are the source of truth for text content per cursor_prompt.
 public static class GameDataLoader
 {
     private static bool loaded;

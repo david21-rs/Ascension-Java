@@ -1,3 +1,4 @@
+// Assembles the procedural player rig and wires anim references.
 using UnityEngine;
 
 public static class PlayerVisualBuilder
@@ -91,7 +92,6 @@ public static class PlayerVisualBuilder
         leg.localScale = LegLocalScale;
     }
 
-    /// <summary>Ensures the sidearm pistol exists on the weapon mount (E / Cast).</summary>
     public static Transform EnsureGunModel(Transform armRight, Transform weaponMount = null)
     {
         Transform mount = weaponMount != null ? weaponMount : armRight != null ? armRight.Find("WeaponMount") : null;

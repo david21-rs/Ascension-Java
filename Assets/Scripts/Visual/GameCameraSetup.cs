@@ -1,3 +1,4 @@
+// Creates and configures the Cinemachine follow camera for gameplay.
 using UnityEngine;
 using Unity.Cinemachine;
 using Unity.Cinemachine.TargetTracking;
@@ -6,9 +7,7 @@ public static class GameCameraSetup
 {
     public static readonly Vector3 DefaultFollowOffset = new Vector3(0f, 14f, -10f);
     public const float DefaultFieldOfView = 44f;
-    /// <summary>Closest zoom. Multiplier on follow offset (default camera = 1.0).</summary>
     public const float MinZoomMultiplier = 0.36f;
-    /// <summary>Default gameplay view; cannot zoom out beyond this.</summary>
     public const float MaxZoomMultiplier = 1f;
     public const float CloseFieldOfView = 30f;
     private static readonly Vector3 FixedCameraEuler = new Vector3(52f, 0f, 0f);

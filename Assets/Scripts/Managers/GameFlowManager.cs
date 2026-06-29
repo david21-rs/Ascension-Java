@@ -1,3 +1,4 @@
+// Handles main menu, hub, and dungeon run start flow.
 using UnityEngine;
 
 public class GameFlowManager : MonoBehaviour

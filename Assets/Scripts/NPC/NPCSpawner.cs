@@ -1,3 +1,4 @@
+// Places Gosling and Bloch NPCs in the first hub room at runtime.
 using UnityEngine;
 
 public static class NPCSpawner

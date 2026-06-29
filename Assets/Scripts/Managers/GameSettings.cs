@@ -1,3 +1,4 @@
+// Easy mode toggle persisted in PlayerPrefs with combat multipliers.
 using UnityEngine;
 
 public static class GameSettings

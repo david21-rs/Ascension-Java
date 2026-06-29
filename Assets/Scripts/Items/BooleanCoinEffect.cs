@@ -1,3 +1,4 @@
+// Item that alternates between bonus damage and extended reach.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "BooleanCoinEffect", menuName = "Syntax Realm/Effects/Boolean Coin")]

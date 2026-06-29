@@ -1,4 +1,4 @@
-using UnityEngine;
+// Builds primitive mesh rigs for each enemy journal type.
 
 public static class EnemyVisualBuilder
 {
@@ -19,7 +19,6 @@ public static class EnemyVisualBuilder
                 break;
 
             case "stackoverflow":
-                // Stack frames are spawned at runtime; no base mesh.
                 Object.Destroy(model.gameObject);
                 break;
 
@@ -43,7 +42,6 @@ public static class EnemyVisualBuilder
                 break;
 
             case "arrayindex":
-                // Segments are built at runtime.
                 Object.Destroy(model.gameObject);
                 break;
 

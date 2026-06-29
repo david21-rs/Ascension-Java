@@ -1,7 +1,8 @@
+
+// Shared boss behaviour: phases, health bar, voice lines, transition guard.
 using UnityEngine;
 using System.Collections;
 
-// Shared boss behaviour: phases, health bar, voice lines, transition guard.
 public abstract class BossBase : MonoBehaviour, IDamageable, IHealthReadable
 {
     [SerializeField] protected string bossName = "Boss";

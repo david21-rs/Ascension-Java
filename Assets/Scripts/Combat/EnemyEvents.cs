@@ -1,3 +1,4 @@
+// Static event raised when any enemy dies.
 using System;
 using UnityEngine;
 

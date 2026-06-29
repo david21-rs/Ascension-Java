@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Builds runtime enemy prefabs when .prefab assets are not assigned.
+using UnityEngine;
+
 public static class EnemyPrefabFactory
 {
     private static readonly System.Collections.Generic.Dictionary<string, GameObject> cache

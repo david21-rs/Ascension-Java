@@ -1,3 +1,4 @@
+// Enemy that leaves damaging corruption tiles on the floor as it moves.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;

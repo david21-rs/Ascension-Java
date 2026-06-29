@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Shared wall-slide and unstuck logic for enemies and bosses.
+using UnityEngine;
+
 public static class CharacterMovementHelper
 {
     private const float UnstickStep = 0.22f;

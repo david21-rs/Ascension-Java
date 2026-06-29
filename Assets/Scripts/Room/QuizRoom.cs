@@ -1,3 +1,4 @@
+// Room variant that blocks the north exit until its quiz is completed.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

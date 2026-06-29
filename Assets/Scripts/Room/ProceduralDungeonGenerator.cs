@@ -1,3 +1,4 @@
+// Generates connected rooms, encounters, and bosses for a run.
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -42,7 +43,6 @@ public class ProceduralDungeonGenerator : MonoBehaviour
 
     void Awake()
     {
-        // Legacy room cleanup happens when a run is generated, not on scene load.
     }
 
     [ContextMenu("Generate Run")]
@@ -76,8 +76,6 @@ public class ProceduralDungeonGenerator : MonoBehaviour
         encounterRandom = new System.Random(CurrentSeed);
         Random.InitState(CurrentSeed);
 
-        // Build the full 12-enemy roster from the factory, but keep any authored
-        // prefabs assigned in the inspector so enemies keep their designed visuals.
         GameObject[] assignedPrefabs = enemyPrefabs;
         GameObject[] factoryPrefabs = EnemyPrefabFactory.GetAllEnemyPrefabs();
         if (factoryPrefabs != null && factoryPrefabs.Length > 0)
@@ -249,7 +247,6 @@ public class ProceduralDungeonGenerator : MonoBehaviour
         for (int i = 0; i < plan.enemyIndices.Length; i++)
             all[i] = enemyPrefabs[plan.enemyIndices[i]];
 
-        // Preferred pairings per act from cursor_prompt.
         switch (tierIndex)
         {
             case 0 when mixSlot == 0:

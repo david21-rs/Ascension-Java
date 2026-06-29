@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Keeps the player at a consistent height above walkable floor surfaces.
+using UnityEngine;
+
 public static class PlayerFloorSnap
 {
     public const float DefaultHeightAboveFloor = 1f;

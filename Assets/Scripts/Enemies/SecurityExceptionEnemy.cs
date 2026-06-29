@@ -1,3 +1,4 @@
+// Shielded enemy that needs authorization tokens to damage.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;

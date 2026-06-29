@@ -1,3 +1,4 @@
+// ScriptableObject describing a collectible item and its effect.
 using UnityEngine;
 
 public enum ItemRarity { Common, Uncommon, Rare, Legendary }

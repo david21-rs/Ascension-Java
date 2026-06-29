@@ -1,3 +1,4 @@
+// Spawns floating damage numbers and combat callout text in the world.
 using UnityEngine;
 using UnityEngine.UI;
 

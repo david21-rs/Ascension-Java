@@ -1,3 +1,4 @@
+// Tracks floor progress, score, and handles run end on death or victory.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,7 +16,7 @@ public class RunManager : MonoBehaviour
     private bool waitingForBoonChoice;
     private int currentFloor = 1;
     private int currentTier;
-    private int totalTiers = 3; // Matches the three boss acts (GC → JVM → Java)
+    private int totalTiers = 3;
     private int fragmentsThisRun;
     private int killsThisRun;
     private int score;
@@ -85,7 +86,6 @@ public class RunManager : MonoBehaviour
 
     void Update()
     {
-        // Death returns to hub after dialogue; no manual restart needed.
     }
 
     private void CachePlayerRefs()
@@ -268,8 +268,6 @@ public class RunManager : MonoBehaviour
                 $"Boss Defeated: Tier {room.TierIndex + 1}", new Color(1f, 0.75f, 0.25f), CombatTextType.Heal);
         }
 
-        // Sync with dungeon generator's authoritative tier count to guard against
-        // cases where ConfigureTierRun was never called (keeps totalTiers = 3 default).
         ProceduralDungeonGenerator gen = FindAnyObjectByType<ProceduralDungeonGenerator>();
         if (gen != null && gen.TotalTiers > 0)
             totalTiers = gen.TotalTiers;

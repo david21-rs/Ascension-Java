@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Continuously locks the player to the walkable floor so Y cannot drift upward.
+using UnityEngine;
+
 [RequireComponent(typeof(Rigidbody))]
 [DefaultExecutionOrder(200)]
 public class PlayerGroundLock : MonoBehaviour

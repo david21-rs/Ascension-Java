@@ -1,3 +1,4 @@
+// Runs quiz UI sessions, tracks scores, and applies rewards.
 using System;
 using System.Collections;
 using System.Collections.Generic;

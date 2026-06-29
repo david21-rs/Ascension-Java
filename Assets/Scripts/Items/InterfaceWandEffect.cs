@@ -1,3 +1,4 @@
+// Bonus damage when health drops below a threshold.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "InterfaceWandEffect", menuName = "Syntax Realm/Effects/Interface Wand")]

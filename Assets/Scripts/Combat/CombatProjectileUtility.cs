@@ -1,3 +1,4 @@
+// Spawns and configures enemy projectile prefabs.
 using UnityEngine;
 
 public static class CombatProjectileUtility

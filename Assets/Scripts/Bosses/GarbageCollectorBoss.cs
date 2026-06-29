@@ -1,3 +1,4 @@
+// Boss fight themed on garbage collection with debris and pillar phases.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;

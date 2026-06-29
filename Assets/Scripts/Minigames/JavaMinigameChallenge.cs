@@ -1,3 +1,4 @@
+// Data shape for one hub terminal coding puzzle.
 using UnityEngine;
 
 public enum MinigameDifficulty

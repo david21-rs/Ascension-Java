@@ -1,3 +1,4 @@
+// Plans enemy mixes, codex unlocks, and quiz IDs per dungeon act.
 using UnityEngine;
 
 using System.Collections;

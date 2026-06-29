@@ -1,3 +1,4 @@
+// Holds acquired items and routes effect callbacks each frame.
 using System.Collections.Generic;
 using UnityEngine;
 

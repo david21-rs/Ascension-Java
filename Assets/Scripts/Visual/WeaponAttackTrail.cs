@@ -1,6 +1,6 @@
+// White semi-transparent swing trail attached to the weapon during attacks.
 using UnityEngine;
 
-// White semi-transparent swing trail attached to the weapon during attacks.
 public class WeaponAttackTrail : MonoBehaviour
 {
     private TrailRenderer trail;

@@ -1,3 +1,4 @@
+// Assembles multi-question act quizzes from the JSON question bank.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -69,7 +70,7 @@ public static class IntermissionQuizFactory
     }
 }
 
-// Session state for multi-question act quizzes (stored by QuizManager, not on ScriptableObject).
+// Runtime quiz session state (lives in QuizManager, not on the ScriptableObject).
 public class QuizSessionState
 {
     public QuizQuestionData[] questions;

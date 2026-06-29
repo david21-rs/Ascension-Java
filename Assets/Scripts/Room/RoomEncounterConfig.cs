@@ -1,3 +1,4 @@
+// Serializable settings passed into Room for one encounter spawn.
 using UnityEngine;
 
 [System.Serializable]

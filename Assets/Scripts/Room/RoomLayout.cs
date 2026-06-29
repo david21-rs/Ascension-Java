@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using UnityEngine;
+// Describes room shape, biome theme, and pillar or obstacle positions.
 
 public enum RoomShape
 {
@@ -53,7 +52,6 @@ public class RoomLayout
         switch (shape)
         {
             case RoomShape.LShape:
-                // Missing southwest quadrant.
                 return !(localPosition.x < 0f && localPosition.z < 0f);
             case RoomShape.Cross:
                 bool inCenterBand = Mathf.Abs(localPosition.x) < halfWidth * 0.35f || Mathf.Abs(localPosition.z) < halfDepth * 0.35f;

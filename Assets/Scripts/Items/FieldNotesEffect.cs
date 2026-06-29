@@ -1,3 +1,4 @@
+// Slowly heals the player while out of combat.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "FieldNotesEffect", menuName = "Syntax Realm/Effects/Field Notes")]

@@ -1,3 +1,4 @@
+// ScriptableObject with ordered NPC lines and a trigger ID.
 using System;
 using UnityEngine;
 

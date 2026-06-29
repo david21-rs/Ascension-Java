@@ -1,3 +1,4 @@
+// Full-screen death overlay with return-to-hub prompt.
 using UnityEngine;
 using UnityEngine.UI;
 

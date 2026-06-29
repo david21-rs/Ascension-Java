@@ -1,3 +1,4 @@
+// ScriptableObject holding one unlockable journal article.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "CodexEntry", menuName = "Syntax Realm/Codex Entry")]

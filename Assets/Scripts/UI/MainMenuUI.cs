@@ -1,3 +1,4 @@
+// Title screen with easy mode toggle and new run confirmation.
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;

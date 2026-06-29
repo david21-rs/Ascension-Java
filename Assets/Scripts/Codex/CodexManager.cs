@@ -1,3 +1,4 @@
+// Tracks which journal entries the player has unlocked.
 using System.Collections.Generic;
 
 using UnityEngine;

@@ -1,3 +1,4 @@
+// Screen flash and floating text when the player earns a quiz reward.
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,8 +1,7 @@
+// Enemy that grows over time until it overflows and explodes.
 using UnityEngine;
 using System.Collections;
 
-// Memory leak enemy. Grows over time until it overflows.
-// Weakness: Kill it fast. The longer it lives, the worse it gets.
 public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
 {
     [Header("Health")]
@@ -10,31 +9,31 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
     private float baseMaxHealth = 100f;
 
     [Header("Growth")]
-    [SerializeField] private float growthInterval = 2f;   // Seconds between each growth tick
-    [SerializeField] private float growthAmount = 0.1f;   // +10% scale per tick
-    [SerializeField] private float maxScale = 3f;         // At 300% it explodes
+    [SerializeField] private float growthInterval = 2f;
+    [SerializeField] private float growthAmount = 0.1f;
+    [SerializeField] private float maxScale = 3f;
 
     [Header("Movement")]
-    [SerializeField] private float baseMoveSpeed = 4f;    // Gets slower as it grows
+    [SerializeField] private float baseMoveSpeed = 4f;
     [SerializeField] private float chaseRange = 12f;
 
     [Header("Slam Attack")]
-    [SerializeField] private float baseSlamDamage = 25f;  // Scales up with size
-    [SerializeField] private float baseSlamRadius = 2f;   // Scales up with size
+    [SerializeField] private float baseSlamDamage = 25f;
+    [SerializeField] private float baseSlamRadius = 2f;
     [SerializeField] private float slamCooldown = 4f;
     [SerializeField] private float attackRange = 4f;
     [SerializeField] private float riseHeight = 1.5f;
-    [SerializeField] private float baseRiseTime = 1f;     // Gets longer as it grows (scarier tell)
-    [SerializeField] private float slamDownTime = 0.15f;  // Always fast
+    [SerializeField] private float baseRiseTime = 1f;
+    [SerializeField] private float slamDownTime = 0.15f;
 
     [Header("Heap Overflow (Max Size Explosion)")]
     [SerializeField] private float explosionDamage = 60f;
     [SerializeField] private float explosionRadius = 5f;
-    [SerializeField] private float warningDuration = 3f;  // Flashes red for 3s before going off
+    [SerializeField] private float warningDuration = 3f;
 
     [Header("Visuals")]
     [SerializeField] private Renderer enemyRenderer;
-    [SerializeField] private Color bodyColor = new Color(0.7f, 0.2f, 0.8f); // Purple blob
+    [SerializeField] private Color bodyColor = new Color(0.7f, 0.2f, 0.8f);
     [SerializeField] private Color damageFlashColor = Color.yellow;
 
     private float currentHealth;
@@ -82,7 +81,6 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
 
         if (slamCooldownRemaining > 0) slamCooldownRemaining -= Time.deltaTime;
 
-        // Passive growth tick
         growthTimer += Time.deltaTime;
         if (growthTimer >= growthInterval)
         {
@@ -135,7 +133,6 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
         }
     }
 
-    // Growth phase
     private void Grow()
     {
         if (isExploding) return;
@@ -155,8 +152,6 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
         currentHealth = maxHealth * hpPct;
     }
 
-    // Slam attack
-    // The tell gets longer the bigger it is, giving more warning for a more dangerous hit
     private IEnumerator PerformSlam()
     {
         isAttacking = true;
@@ -178,7 +173,6 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
             yield return null;
         }
 
-        // Slam down fast
         elapsed = 0f;
         while (elapsed < slamDownTime)
         {
@@ -188,7 +182,6 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
         }
         transform.position = groundPos;
 
-        // Damage scales with current size (radius already computed for telegraph)
         float damage = baseSlamDamage * currentScale;
 
         Collider[] hits = Physics.OverlapSphere(transform.position, radius);
@@ -210,26 +203,21 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
         isAttacking = false;
     }
 
-    // Heap overflow death at max size
-    // Flashes red for 3 seconds as a warning, then explodes and dies
     private IEnumerator HeapOverflow()
     {
         isExploding = true;
         rb.linearVelocity = Vector3.zero;
         rb.isKinematic = true;
 
-        // Flash red briefly so the player can run.
         float elapsed = 0f;
         while (elapsed < warningDuration)
         {
             elapsed += Time.deltaTime;
-            // Toggle flash state every 0.3s
             bool flashOn = (int)(elapsed / 0.3f) % 2 == 0;
             SetColor(flashOn ? Color.red : bodyColor);
             yield return null;
         }
 
-        // Explosion
         Collider[] hits = Physics.OverlapSphere(transform.position, explosionRadius);
         foreach (Collider hit in hits)
         {
@@ -248,7 +236,6 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
         Destroy(gameObject);
     }
 
-    // IDamageable
     public void TakeDamage(float damageAmount)
     {
         if (isExploding) return;
@@ -292,7 +279,6 @@ public class OutOfMemoryEnemy : MonoBehaviour, IDamageable, IHealthReadable
         Gizmos.color = Color.magenta;
         Gizmos.DrawWireSphere(transform.position, attackRange);
 
-        // These scale in the editor so you can see how big they get
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, baseSlamRadius * scale);
 

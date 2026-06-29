@@ -1,3 +1,4 @@
+// Base class for passive and triggered item behaviors.
 using UnityEngine;
 
 public abstract class ItemEffect : ScriptableObject

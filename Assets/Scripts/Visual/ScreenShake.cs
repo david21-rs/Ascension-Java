@@ -1,3 +1,4 @@
+// Camera trauma shake triggered by heavy hits and rewards.
 using UnityEngine;
 
 public class ScreenShake : MonoBehaviour

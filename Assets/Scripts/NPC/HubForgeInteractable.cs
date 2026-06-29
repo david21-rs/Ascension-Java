@@ -1,3 +1,4 @@
+// Opens the fragment upgrade shop at the hub forge.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

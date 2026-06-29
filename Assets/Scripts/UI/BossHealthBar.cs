@@ -1,3 +1,4 @@
+// Screen-space boss nameplate and phase health bar.
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;

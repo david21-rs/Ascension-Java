@@ -1,3 +1,4 @@
+// Spawns temporary floor markers warning where an attack will land.
 using System.Collections;
 using UnityEngine;
 

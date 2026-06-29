@@ -1,3 +1,4 @@
+// Random ambient lines for hub NPCs keyed by character ID.
 using System.Collections.Generic;
 using UnityEngine;
 

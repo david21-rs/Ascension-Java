@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using UnityEngine;
+// Procedurally builds connected room layouts with themed features.
 
 public static class RoomLayoutGenerator
 {
@@ -354,7 +353,6 @@ public static class RoomLayoutGenerator
         return true;
     }
 
-    // Legacy tint helpers kept for hub / quiz rooms.
     private static Color RandomFloorTint(System.Random random)
     {
         float hue = (float)random.NextDouble();

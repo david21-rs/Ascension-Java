@@ -1,3 +1,4 @@
+// Assembles floor meshes, walls, doors, and spawn points for a room.
 using UnityEngine;
 
 public static class RuntimeRoomBuilder

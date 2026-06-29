@@ -1,3 +1,4 @@
+// Grows stack frames until it collapses in a devastating AoE burst.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -134,7 +135,6 @@ public class StackOverflowEnemy : MonoBehaviour, IHealthReadable
         if (player == null) return;
         float distToPlayer = Vector3.Distance(transform.position, player.position);
 
-        // MELEE TRAP
         if (distToPlayer < 3.5f) 
         {
             if (stack.Count > 1) 
@@ -151,7 +151,6 @@ public class StackOverflowEnemy : MonoBehaviour, IHealthReadable
             return; 
         }
 
-        // PROJECTILE SUCCESS
         StackFrame topFrame = stack[stack.Count - 1];
 
         if (stack.Count == 1) 

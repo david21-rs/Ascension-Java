@@ -1,3 +1,4 @@
+// Run-scoped fragment balance with spend and change events.
 using UnityEngine;
 using UnityEngine.Events;
 

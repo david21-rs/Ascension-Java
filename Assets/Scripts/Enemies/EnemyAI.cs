@@ -1,3 +1,4 @@
+// Default chase-and-lunge AI for generic prefab enemies.
 using UnityEngine;
 using System.Collections;
 
@@ -29,7 +30,6 @@ public class EnemyAI : MonoBehaviour, IDamageable, IHealthReadable
     [SerializeField] private float lungeDistance = 2.5f;  
     [SerializeField] private float recoverTime = 1.0f;    
     
-    // Internal Variables
     private Transform player;
     private Rigidbody rb;
     private CapsuleCollider bodyCollider;
@@ -57,7 +57,6 @@ public class EnemyAI : MonoBehaviour, IDamageable, IHealthReadable
     {
         currentHealth = maxHealth;
 
-        // Save the original material color for the flash effect
         if (enemyRenderer != null)
         {
             originalColor = enemyRenderer.material.color;

@@ -1,3 +1,4 @@
+// Erratic speed and afterimage trail from randomized movement timing.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;

@@ -1,3 +1,4 @@
+// Single floating text label that rises and fades out over time.
 using UnityEngine;
 
 public class FloatingCombatText : MonoBehaviour

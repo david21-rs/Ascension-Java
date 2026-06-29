@@ -1,7 +1,8 @@
+
+// Fades walls and obstacles that sit between the camera and the player.
 using System.Collections.Generic;
 using UnityEngine;
 
-// Fades walls and obstacles that sit between the camera and the player.
 public class CameraWallOcclusion : MonoBehaviour
 {
     [SerializeField] private float fadeSpeed = 10f;
@@ -50,8 +51,7 @@ public class CameraWallOcclusion : MonoBehaviour
         SampleLine(camPos, player.position + Vector3.up * 0.25f);
         SampleLine(camPos, player.position + Vector3.up * 1.45f);
 
-        // Proximity fade: walls within proximityFadeRadius of the player go
-        // translucent so the player never gets hidden behind nearby geometry.
+        // Fade nearby walls so the player stays visible at close range.
         foreach (OcclusionFadeTarget target in OcclusionFadeTarget.All)
         {
             if (target == null) continue;

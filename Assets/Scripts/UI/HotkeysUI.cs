@@ -1,3 +1,4 @@
+// Pause overlay listing movement, combat, and UI key bindings.
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,3 +1,4 @@
+// Shared helpers for detecting walkable floor colliders and layer.
 using UnityEngine;
 
 public static class GroundUtility

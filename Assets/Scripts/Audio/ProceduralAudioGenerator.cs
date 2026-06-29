@@ -1,3 +1,4 @@
+// Builds simple sine-wave music and SFX clips at runtime.
 using UnityEngine;
 
 public static class ProceduralAudioGenerator

@@ -1,3 +1,4 @@
+// Shows the enter prompt and starts a dungeon run from the hub.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

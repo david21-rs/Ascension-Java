@@ -1,3 +1,4 @@
+// HUD label for fragment balance while the player is in the hub.
 using UnityEngine;
 using UnityEngine.UI;
 

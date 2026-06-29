@@ -1,3 +1,4 @@
+// Mimics the player's last weapon style and punishes bad casts.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;

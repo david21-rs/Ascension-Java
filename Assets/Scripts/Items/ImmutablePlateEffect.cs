@@ -1,3 +1,4 @@
+// Flat percentage reduction on incoming damage.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ImmutablePlateEffect", menuName = "Syntax Realm/Effects/Immutable Plate")]

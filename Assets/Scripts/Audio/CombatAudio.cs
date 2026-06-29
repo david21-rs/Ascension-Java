@@ -1,3 +1,4 @@
+// Thin wrappers that play standard combat sounds through AudioManager.
 public static class CombatAudio
 {
     public static void PlayPlayerDamaged()

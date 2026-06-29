@@ -1,3 +1,4 @@
+// Shared helpers for runtime UI fonts, canvases, and styled widgets.
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;

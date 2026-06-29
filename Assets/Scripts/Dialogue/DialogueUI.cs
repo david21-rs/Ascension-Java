@@ -1,3 +1,4 @@
+// On-screen dialogue box with typewriter text and continue prompts.
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;

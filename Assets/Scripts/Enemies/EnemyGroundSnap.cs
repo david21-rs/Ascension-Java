@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Keeps any enemy flush with the walkable floor every physics step.
+using UnityEngine;
+
 [DefaultExecutionOrder(150)]
 public class EnemyGroundSnap : MonoBehaviour
 {

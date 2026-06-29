@@ -1,3 +1,4 @@
+// Hub terminal that opens the Java minigame when the player presses E.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

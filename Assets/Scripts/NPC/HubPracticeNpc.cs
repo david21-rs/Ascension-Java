@@ -1,3 +1,4 @@
+// Hub NPC that starts a practice quiz when the player presses Q.
 using UnityEngine;
 using UnityEngine.InputSystem;
 

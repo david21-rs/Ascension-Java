@@ -1,3 +1,4 @@
+// Multiple-choice quiz panel with shuffled answers and feedback text.
 using System;
 using UnityEngine;
 using UnityEngine.UI;

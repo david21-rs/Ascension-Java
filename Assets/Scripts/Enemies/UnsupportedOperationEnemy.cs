@@ -1,3 +1,4 @@
+// Blocks one player action type and counters with heavy damage.
 using UnityEngine;
 using System.Collections;
 

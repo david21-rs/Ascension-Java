@@ -1,3 +1,4 @@
+// Health pool with damage, death, and meta upgrade hooks for player and enemies.
 using UnityEngine;
 using UnityEngine.Events;
 

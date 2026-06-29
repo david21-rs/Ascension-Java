@@ -1,3 +1,4 @@
+// Moving hitbox for player and enemy ranged attacks, with optional piercing.
 using UnityEngine;
 using System.Collections.Generic;
 

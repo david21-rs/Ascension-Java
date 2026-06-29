@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-// Run via menu: Syntax Realm / Validate Enemy Expansion
+// Editor tool that checks enemy prefabs and journal IDs match the content database.
 public static class EnemyExpansionValidator
 {
     [MenuItem("Syntax Realm/Validate Enemy Expansion")]

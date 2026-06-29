@@ -1,3 +1,4 @@
+// Presents three random unowned items after room clears.
 using System.Collections.Generic;
 using UnityEngine;
 

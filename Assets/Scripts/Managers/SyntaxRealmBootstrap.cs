@@ -1,3 +1,4 @@
+// Auto-spawns core managers when the game scene loads.
 using UnityEngine;
 
 [DefaultExecutionOrder(-450)]

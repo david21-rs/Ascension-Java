@@ -1,3 +1,4 @@
+// Builds the default item, dialogue, codex, and quiz database.
 using UnityEngine;
 
 public static class GameContentFactory
@@ -83,7 +84,6 @@ public static class GameContentFactory
                 ("James Gosling", "ConcurrentModification handled. Don't change a collection while you're iterating it."),
                 ("James Gosling", "Every clone was the same list pretending to be different. Find the real one and keep swinging.")
             }),
-            // ── Act 2 kill dialogues ───────────────────────────────────────────────
             CreateDialogue("kill_classcast", "First ClassCast Kill", new Color(0.6f, 0.85f, 1f), new[]
             {
                 ("James Gosling", "ClassCastException silenced. A type forced into a role it was never designed for."),
@@ -104,7 +104,6 @@ public static class GameContentFactory
                 ("James Gosling", "Deadlock broken. Two threads waiting forever for each other's lock."),
                 ("James Gosling", "Consistent lock ordering stops the circle. Never let two threads wait on each other indefinitely.")
             }),
-            // ── Act 3 kill dialogues ───────────────────────────────────────────────
             CreateDialogue("kill_racecondition", "First RaceCondition Kill", new Color(0.6f, 0.85f, 1f), new[]
             {
                 ("James Gosling", "Race condition neutralised. Timing decided the outcome, not logic."),
@@ -169,7 +168,6 @@ public static class GameContentFactory
 
         db.codexEntries = new[]
         {
-            // ── Act 1 ──────────────────────────────────────────────────────────────
             CreateCodex("nullpointer", "NullPointerException",
                 "A reference pointing at nothing. Touching a NullPointer in combat stuns you, like a crash mid-instruction.",
                 "String name;\nSystem.out.println(name.length()); // NullPointerException",
@@ -201,7 +199,6 @@ public static class GameContentFactory
                 "throws ConcurrentModificationException. Safe patterns: iterator.remove(), removeIf, collecting to a new list, " +
                 "or CopyOnWriteArrayList when reads dominate. The ConcurrentModification enemy spawns clones to simulate shared mutable state."),
 
-            // ── Act 2 ──────────────────────────────────────────────────────────────
             CreateCodex("classcast", "ClassCastException",
                 "Forcing an object into an incompatible type at runtime. ClassCast mimics your weapon style and corrupts unpredictably.",
                 "Object x = \"hello\";\nInteger n = (Integer) x; // ClassCastException",
@@ -231,7 +228,6 @@ public static class GameContentFactory
                 "Consistent lock ordering across threads breaks the circle. Timed tryLock and lock hierarchies prevent it in production. " +
                 "The Deadlock enemy spawns as a pair — kill one and finish the other before it respawns."),
 
-            // ── Act 3 ──────────────────────────────────────────────────────────────
             CreateCodex("racecondition", "Race Condition",
                 "Outcome depends on unpredictable thread timing. Speed and hitboxes desync — adapt, don't react.",
                 "int counter = 0;\n// Thread A and B both do: counter++\n// Without sync: lost updates",
@@ -263,7 +259,6 @@ public static class GameContentFactory
                 "private members. The SecurityException enemy has a frontal shield that blocks damage; kill its auth tokens for " +
                 "a 5-second window of vulnerability."),
 
-            // ── Bosses ─────────────────────────────────────────────────────────────
             CreateCodex("boss_garbagecollector", "The Garbage Collector",
                 "A massive runtime entity that aggressively reclaims memory — and anything else it can reach.",
                 "System.gc(); // Suggests GC, but timing is not guaranteed",
@@ -295,9 +290,6 @@ public static class GameContentFactory
 
     private static void AppendCodexFromData(GameDatabase db)
     {
-        // Enemy codex entries for Acts 2/3 and bosses are now hardcoded above.
-        // This method is kept as a no-op so any remaining JSON-backed entries can
-        // still be appended in the future without structural changes.
     }
 
     public static CodexEntry CreateCodexFromData(JournalEntryData data)
@@ -442,8 +434,6 @@ public static class GameContentFactory
 
     public static GameObject CreateVolatileEdgeModel()
     {
-        // A sleek single-edged combat knife with glowing electric runework
-        // carved into the flat. Readable as a real blade, not a sci-fi gimmick.
         Color steel = new Color(0.82f, 0.88f, 0.96f);
         Color edge = new Color(0.95f, 0.98f, 1f);
         Color groove = new Color(0.35f, 0.88f, 1f);
@@ -452,53 +442,42 @@ public static class GameContentFactory
 
         GameObject root = new GameObject("VolatileEdgeModel");
 
-        // Grip point (used by AlignWeaponToGrip)
         GameObject grip = new GameObject("Grip");
         grip.transform.SetParent(root.transform, false);
         grip.transform.localPosition = new Vector3(0f, 0.15f, 0f);
 
-        // Handle – tapered cylinder
         AddWeaponPart(root.transform, "Handle", PrimitiveType.Cylinder,
             new Vector3(0f, -0.02f, 0f), new Vector3(0.04f, 0.22f, 0.04f), handle);
 
-        // Grip wrapping bands
         AddWeaponPart(root.transform, "WrapA", PrimitiveType.Cylinder,
             new Vector3(0f, 0.06f, 0f), new Vector3(0.046f, 0.04f, 0.046f), wrap);
         AddWeaponPart(root.transform, "WrapB", PrimitiveType.Cylinder,
             new Vector3(0f, -0.06f, 0f), new Vector3(0.046f, 0.04f, 0.046f), wrap);
 
-        // Cross-guard — thin flat bar
         AddWeaponPart(root.transform, "Guard", PrimitiveType.Cube,
             new Vector3(0f, 0.2f, 0f), new Vector3(0.18f, 0.025f, 0.04f), new Color(0.35f, 0.4f, 0.5f));
-        // Guard accent nubs
         AddWeaponPart(root.transform, "GuardNubL", PrimitiveType.Cube,
             new Vector3(-0.1f, 0.2f, 0f), new Vector3(0.03f, 0.045f, 0.06f), groove);
         AddWeaponPart(root.transform, "GuardNubR", PrimitiveType.Cube,
             new Vector3(0.1f, 0.2f, 0f), new Vector3(0.03f, 0.045f, 0.06f), groove);
 
-        // Blade spine (thick back of the blade)
         AddWeaponPart(root.transform, "Spine", PrimitiveType.Cube,
             new Vector3(-0.018f, 0.66f, 0f), new Vector3(0.025f, 0.9f, 0.016f), steel);
 
-        // Blade flat (wider, single-edge grind)
         AddWeaponPart(root.transform, "Flat", PrimitiveType.Cube,
             new Vector3(0.02f, 0.62f, 0f), new Vector3(0.07f, 0.8f, 0.01f), steel);
 
-        // Edge chamfer (bright edge line)
         AddWeaponPart(root.transform, "Edge", PrimitiveType.Cube,
             new Vector3(0.056f, 0.6f, 0f), new Vector3(0.012f, 0.76f, 0.008f), edge,
             Quaternion.Euler(0f, 0f, 2f));
 
-        // Blade fuller groove — thin glowing inset
         AddWeaponPart(root.transform, "Fuller", PrimitiveType.Cube,
             new Vector3(-0.005f, 0.58f, 0f), new Vector3(0.012f, 0.65f, 0.006f), groove);
 
-        // Blade tip
         AddWeaponPart(root.transform, "Tip", PrimitiveType.Cube,
             new Vector3(0.01f, 1.09f, 0f), new Vector3(0.03f, 0.09f, 0.01f),
             edge, Quaternion.Euler(0f, 0f, -12f));
 
-        // Muzzle at the tip for projectile spawning
         GameObject muzzle = new GameObject("Muzzle");
         muzzle.transform.SetParent(root.transform, false);
         muzzle.transform.localPosition = new Vector3(0f, 1.14f, 0f);
@@ -508,7 +487,6 @@ public static class GameContentFactory
 
     public static GameObject CreateBowModel()
     {
-        // Recurve bow with proper limb curvature, distinct riser, and visible string.
         Color riser = new Color(0.2f, 0.14f, 0.08f);
         Color limb = new Color(0.45f, 0.3f, 0.16f);
         Color limbDark = new Color(0.3f, 0.2f, 0.1f);
@@ -518,21 +496,17 @@ public static class GameContentFactory
 
         GameObject root = new GameObject("BowModel");
 
-        // Grip — the hold point sits at riser centre
         GameObject grip = new GameObject("Grip");
         grip.transform.SetParent(root.transform, false);
         grip.transform.localPosition = new Vector3(0f, 0.24f, 0f);
 
-        // Riser (central handle block with slight front curve)
         AddWeaponPart(root.transform, "Riser", PrimitiveType.Cube,
             new Vector3(0f, 0.24f, 0f), new Vector3(0.06f, 0.28f, 0.045f), riser);
         AddWeaponPart(root.transform, "RiserCurve", PrimitiveType.Cube,
             new Vector3(0f, 0.24f, 0.02f), new Vector3(0.04f, 0.2f, 0.03f), accent);
-        // Arrow shelf
         AddWeaponPart(root.transform, "Shelf", PrimitiveType.Cube,
             new Vector3(0.042f, 0.3f, 0.01f), new Vector3(0.022f, 0.012f, 0.055f), new Color(0.5f, 0.5f, 0.55f));
 
-        // ── Upper limb (three-segment recurve sweep) ─────────────────────────────
         AddWeaponPart(root.transform, "UpperBase", PrimitiveType.Cube,
             new Vector3(0f, 0.44f, 0f), new Vector3(0.048f, 0.22f, 0.038f), limb);
         AddWeaponPart(root.transform, "UpperMid", PrimitiveType.Cube,
@@ -541,12 +515,10 @@ public static class GameContentFactory
         AddWeaponPart(root.transform, "UpperFlex", PrimitiveType.Cube,
             new Vector3(0f, 0.86f, -0.06f), new Vector3(0.032f, 0.24f, 0.025f), limbDark,
             Quaternion.Euler(-18f, 0f, -12f));
-        // Recurve tip (curves back forward = the defining recurve shape)
         AddWeaponPart(root.transform, "UpperTip", PrimitiveType.Cube,
             new Vector3(0f, 1.02f, -0.02f), new Vector3(0.025f, 0.14f, 0.022f), limbDark,
             Quaternion.Euler(10f, 0f, -18f));
 
-        // ── Lower limb ────────────────────────────────────────────────────────────
         AddWeaponPart(root.transform, "LowerBase", PrimitiveType.Cube,
             new Vector3(0f, 0.06f, 0f), new Vector3(0.048f, 0.2f, 0.038f), limb);
         AddWeaponPart(root.transform, "LowerMid", PrimitiveType.Cube,
@@ -559,7 +531,6 @@ public static class GameContentFactory
             new Vector3(0f, -0.48f, -0.02f), new Vector3(0.025f, 0.12f, 0.022f), limbDark,
             Quaternion.Euler(-10f, 0f, 18f));
 
-        // Bowstring — single thin cylinder connecting tip to tip
         AddWeaponPart(root.transform, "StringUpper", PrimitiveType.Cube,
             new Vector3(0.008f, 0.7f, -0.065f), new Vector3(0.006f, 0.72f, 0.006f), strCol,
             Quaternion.Euler(-5f, 0f, 0f));
@@ -567,7 +538,6 @@ public static class GameContentFactory
             new Vector3(0.008f, -0.12f, -0.065f), new Vector3(0.006f, 0.6f, 0.006f), strCol,
             Quaternion.Euler(5f, 0f, 0f));
 
-        // Muzzle — where arrows spawn
         GameObject muzzle = new GameObject("Muzzle");
         muzzle.transform.SetParent(root.transform, false);
         muzzle.transform.localPosition = new Vector3(0.05f, 0.32f, 0.22f);
@@ -577,8 +547,6 @@ public static class GameContentFactory
 
     public static GameObject CreateScytheModel()
     {
-        // War-scythe with a long haft, prominent blade socket, and a wide
-        // sweeping blade that reads clearly at game camera distance.
         Color blade = new Color(0.78f, 0.84f, 0.92f);
         Color bladeEdge = new Color(0.96f, 0.98f, 1f);
         Color haft = new Color(0.3f, 0.2f, 0.1f);
@@ -588,58 +556,44 @@ public static class GameContentFactory
 
         GameObject root = new GameObject("ScytheModel");
 
-        // Grip point at lower quarter of haft
         GameObject grip = new GameObject("Grip");
         grip.transform.SetParent(root.transform, false);
         grip.transform.localPosition = new Vector3(0f, 0.22f, 0f);
 
-        // ── Haft ─────────────────────────────────────────────────────────────────
-        // Lower butt cap
         AddWeaponPart(root.transform, "ButtCap", PrimitiveType.Cylinder,
             new Vector3(0f, -0.38f, 0f), new Vector3(0.045f, 0.04f, 0.045f), socket);
-        // Main haft — three segments for slight taper illusion
         AddWeaponPart(root.transform, "HaftLow", PrimitiveType.Cylinder,
             new Vector3(0f, -0.12f, 0f), new Vector3(0.04f, 0.28f, 0.04f), haft);
         AddWeaponPart(root.transform, "HaftMid", PrimitiveType.Cylinder,
             new Vector3(0f, 0.24f, 0f), new Vector3(0.038f, 0.38f, 0.038f), haft);
         AddWeaponPart(root.transform, "HaftUpper", PrimitiveType.Cylinder,
             new Vector3(0f, 0.62f, 0f), new Vector3(0.034f, 0.32f, 0.034f), dark);
-        // Grip wrap bands
         AddWeaponPart(root.transform, "WrapA", PrimitiveType.Cylinder,
             new Vector3(0f, 0.18f, 0f), new Vector3(0.048f, 0.04f, 0.048f), wrap);
         AddWeaponPart(root.transform, "WrapB", PrimitiveType.Cylinder,
             new Vector3(0f, 0.28f, 0f), new Vector3(0.048f, 0.03f, 0.048f), wrap);
 
-        // ── Blade socket / collar ─────────────────────────────────────────────────
         AddWeaponPart(root.transform, "Socket", PrimitiveType.Cylinder,
             new Vector3(0f, 0.78f, 0f), new Vector3(0.06f, 0.06f, 0.06f), socket);
-        // Blade alignment arm (angles blade outward from haft top)
         AddWeaponPart(root.transform, "BladeArm", PrimitiveType.Cube,
             new Vector3(0.1f, 0.82f, 0f), new Vector3(0.12f, 0.04f, 0.04f), socket);
 
-        // ── Blade — large sweeping curve in 5 segments ────────────────────────────
-        // Segment 1: blade base rising from socket
         AddWeaponPart(root.transform, "BladeBase", PrimitiveType.Cube,
             new Vector3(0.2f, 0.88f, 0f), new Vector3(0.06f, 0.24f, 0.018f), blade,
             Quaternion.Euler(0f, 0f, -22f));
-        // Segment 2: upper sweep outward
         AddWeaponPart(root.transform, "BladeSweep", PrimitiveType.Cube,
             new Vector3(0.38f, 0.98f, 0f), new Vector3(0.055f, 0.3f, 0.015f), blade,
             Quaternion.Euler(0f, 0f, -44f));
-        // Segment 3: arc tip curving downward
         AddWeaponPart(root.transform, "BladeArc", PrimitiveType.Cube,
             new Vector3(0.54f, 0.9f, 0f), new Vector3(0.05f, 0.28f, 0.012f), blade,
             Quaternion.Euler(0f, 0f, -68f));
-        // Segment 4: inner-edge drop
         AddWeaponPart(root.transform, "BladeInner", PrimitiveType.Cube,
             new Vector3(0.64f, 0.72f, 0f), new Vector3(0.04f, 0.24f, 0.01f), blade,
             Quaternion.Euler(0f, 0f, -90f));
-        // Segment 5: hooked tip
         AddWeaponPart(root.transform, "BladeTip", PrimitiveType.Cube,
             new Vector3(0.62f, 0.58f, 0f), new Vector3(0.035f, 0.16f, 0.01f), bladeEdge,
             Quaternion.Euler(0f, 0f, -112f));
 
-        // Sharpened edge highlight
         AddWeaponPart(root.transform, "EdgeFlash", PrimitiveType.Cube,
             new Vector3(0.46f, 0.93f, 0f), new Vector3(0.008f, 0.42f, 0.006f), bladeEdge,
             Quaternion.Euler(0f, 0f, -55f));
@@ -791,7 +745,6 @@ public static class GameContentFactory
     {
         return new[]
         {
-            // ── Act 1 ──────────────────────────────────────────────────────────────
             CreateQuiz("quiz_nullpointer",
                 "Before I let you through. What does a NullPointerException mean?",
                 new[]
@@ -845,7 +798,6 @@ public static class GameContentFactory
                 "Not quite yet. Changing a list while a loop reads it throws ConcurrentModificationException. Never change a collection in the middle of reading it.",
                 "Reward: +200 score"),
 
-            // ── Act 2 ──────────────────────────────────────────────────────────────
             CreateQuiz("quiz_classcast",
                 "You store a String in an Object variable and then cast it to Integer. What happens?",
                 new[]
@@ -899,7 +851,6 @@ public static class GameContentFactory
                 "Not quite. When two threads each hold a lock the other needs and neither releases, they deadlock. Consistent lock ordering prevents this.",
                 "Reward: +200 score"),
 
-            // ── Act 3 ──────────────────────────────────────────────────────────────
             CreateQuiz("quiz_racecondition",
                 "Two threads both execute counter++ on a shared int without synchronisation. What is the risk?",
                 new[]

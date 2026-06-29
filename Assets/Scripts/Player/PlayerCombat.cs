@@ -1,3 +1,4 @@
+// Routes input to weapon attacks, sidearm pistol, and legacy melee fallbacks.
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;

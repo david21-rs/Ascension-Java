@@ -1,3 +1,4 @@
+// Player health bar with smooth fill and damage chunk animation.
 using UnityEngine;
 using UnityEngine.UI;
 

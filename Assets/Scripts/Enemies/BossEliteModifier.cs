@@ -1,3 +1,4 @@
+// Scales up a regular enemy into a tougher mini-boss variant.
 using UnityEngine;
 
 public class BossEliteModifier : MonoBehaviour

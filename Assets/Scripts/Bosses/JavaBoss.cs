@@ -1,3 +1,4 @@
+// Multi-phase Java language boss with escalating mechanic attacks.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;

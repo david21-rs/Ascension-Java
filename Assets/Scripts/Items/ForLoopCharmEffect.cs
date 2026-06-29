@@ -1,3 +1,4 @@
+// On hit, bounces damage to nearby enemies with decay.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ForLoopCharmEffect", menuName = "Syntax Realm/Effects/For Loop Charm")]

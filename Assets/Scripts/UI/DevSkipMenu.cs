@@ -1,7 +1,8 @@
+
+// Developer room skip menu. Type "school" while paused to open.
 using UnityEngine;
 using UnityEngine.UI;
 
-// Developer room skip menu. Type "school" while paused to open.
 public class DevSkipMenu : MonoBehaviour
 {
     public static DevSkipMenu Instance { get; private set; }

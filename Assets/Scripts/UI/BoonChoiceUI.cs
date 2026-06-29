@@ -1,3 +1,4 @@
+// Pause overlay letting the player pick one of three reward items.
 using System;
 using System.Collections.Generic;
 using UnityEngine;

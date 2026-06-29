@@ -1,6 +1,7 @@
-using UnityEngine;
 
 // Prevents enemies and bosses from wedging into pillars and walls.
+using UnityEngine;
+
 [RequireComponent(typeof(Rigidbody))]
 public class EnemyUnstuckController : MonoBehaviour
 {

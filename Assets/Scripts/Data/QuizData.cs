@@ -1,3 +1,4 @@
+// ScriptableObject for a single multiple-choice quiz question.
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewQuiz", menuName = "Syntax Realm/Quiz")]

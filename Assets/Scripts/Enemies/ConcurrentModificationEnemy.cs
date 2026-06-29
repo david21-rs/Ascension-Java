@@ -1,8 +1,8 @@
+// Enemy that splits into clones sharing mutable mesh state.
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-// ConcurrentModificationEnemy: shared mutable state represented as clones.
 [RequireComponent(typeof(Rigidbody))]
 public class ConcurrentModificationEnemy : MonoBehaviour, IDamageable, IHealthReadable
 {
@@ -50,7 +50,6 @@ public class ConcurrentModificationEnemy : MonoBehaviour, IDamageable, IHealthRe
     public float MaxHealth => maxHealth;
     public bool IsDead => isDead;
 
-    // The dictionary that remembers every piece's color
     private Dictionary<Renderer, Color> originalColors = new Dictionary<Renderer, Color>();
 
     private List<CMClone> clones = new List<CMClone>();
@@ -69,7 +68,6 @@ public class ConcurrentModificationEnemy : MonoBehaviour, IDamageable, IHealthRe
     {
         currentHealth = maxHealth;
 
-        // Safely map the Head and Body to their original colors
         foreach (Renderer r in GetComponentsInChildren<Renderer>())
         {
             if (r != null) originalColors[r] = r.material.color;
@@ -342,7 +340,6 @@ public class ConcurrentModificationEnemy : MonoBehaviour, IDamageable, IHealthRe
         }
     }
 
-    // Restores each mapped mesh piece to its stored original color.
     private void RestoreOriginalColors()
     {
         foreach (var kvp in originalColors)
@@ -381,7 +378,6 @@ public class ConcurrentModificationEnemy : MonoBehaviour, IDamageable, IHealthRe
     }
 }
 
-// CMClone helper for fake lunge attacks.
 public class CMClone : MonoBehaviour, IDamageable
 {
     private ConcurrentModificationEnemy parent;
